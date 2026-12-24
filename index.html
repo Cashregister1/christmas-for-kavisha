@@ -3,526 +3,304 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>For Kavisha ♡</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Christmas for Kavisha ♡</title>
 <style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap');
+
 :root {
   --pink:#f8c8dc;
   --rose:#efa8cb;
-  --blush:#fff0f5;
-  --purple:#51205f;
-  --deep:#301044;
-  --wine:#681e3b;
-  --ink:#321b36;
+  --purple:#301044;
+  --plum:#51205f;
+  --burgundy:#681e3b;
+  --white:#fff0f5;
 }
-* {box-sizing:border-box}
-body {
-  margin:0;
-  font-family:Georgia,serif;
-  color:var(--ink);
-  background:linear-gradient(135deg,#301044,#51205f,#681e3b);
-  min-height:100vh;
+*{box-sizing:border-box}
+body{
+  margin:0;color:var(--white);
+  font-family:'DM Sans',sans-serif;
+  background:radial-gradient(ellipse at top,#51205f 0%,#301044 45%,#160b20 100%);
+  min-height:100vh;overflow-x:hidden;
 }
-button {font:inherit;cursor:pointer}
-.topbar {
-  position:fixed;
-  top:0;
-  width:100%;
-  padding:17px 5%;
-  display:flex;
-  justify-content:space-between;
-  color:white;
-  font:11px Arial;
-  letter-spacing:2px;
-  text-transform:uppercase;
-  background:#301044bb;
-  z-index:5;
+button{font:inherit;cursor:pointer}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.flake{position:absolute;top:-20px;color:#fff;opacity:.55;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+header{
+  position:fixed;z-index:5;top:0;left:0;width:100%;
+  padding:17px 6%;display:flex;justify-content:space-between;
+  align-items:center;background:#1b0b24aa;backdrop-filter:blur(12px);
+  border-bottom:1px solid #ffffff16;
 }
-.progress {
-  position:fixed;
-  top:0;
-  left:0;
-  height:3px;
-  width:100%;
-  background:#ffffff30;
-  z-index:6;
-}
-.progress span {
-  display:block;
-  height:100%;
-  width:0;
-  background:var(--pink);
-  transition:.5s;
-}
-main {
-  width:min(1000px,92%);
-  margin:auto;
-  padding:100px 0 60px;
-}
-.page {
-  display:none;
-  min-height:85vh;
-  animation:appear .6s ease;
-  flex-direction:column;
-  justify-content:center;
-}
-.page.active {display:flex}
-@keyframes appear {
-  from {opacity:0;transform:translateY(15px)}
-  to {opacity:1;transform:translateY(0)}
-}
-h1 {
-  font-size:clamp(55px,9vw,100px);
-  line-height:.95;
-  font-weight:400;
-}
-h2 {
-  font-size:clamp(35px,6vw,60px);
-  font-weight:400;
-}
-h3 {font-weight:400}
-p {line-height:1.8}
-.eyebrow {
-  font:11px Arial;
-  letter-spacing:4px;
-  text-transform:uppercase;
-  color:#d78db2;
-}
-.hero {
-  text-align:center;
-  align-items:center;
-  color:white;
-}
-.hero .eyebrow {color:var(--pink)}
-.hero p {color:#f3dce8}
-.present {
-  width:120px;
-  height:95px;
-  background:linear-gradient(135deg,#f8c8dc,#d77eac);
-  border-radius:8px;
-  position:relative;
-  margin:35px auto;
-  animation:bob 3s infinite ease-in-out;
-  box-shadow:0 20px 40px #0005;
-}
-.present:before {
-  content:"";
-  position:absolute;
-  left:49px;
-  width:22px;
-  height:100%;
-  background:#fff0f5;
-}
-.present:after {
-  content:"";
-  position:absolute;
-  left:-6px;
-  right:-6px;
-  top:-12px;
-  height:22px;
-  background:#efa8cb;
-  border-radius:5px;
-}
-@keyframes bob {
-  50% {transform:translateY(-10px)}
-}
-.btn {
-  border:0;
-  border-radius:30px;
-  padding:14px 25px;
-  background:var(--wine);
-  color:white;
-  font:11px Arial;
-  letter-spacing:2px;
-  text-transform:uppercase;
+.logo{font-family:'Playfair Display',serif;color:var(--pink);font-size:19px}
+.progress{font-size:12px;color:#e8c9df}
+.progress-track{height:3px;background:#ffffff20;position:fixed;top:59px;left:0;width:100%;z-index:6}
+.progress-fill{height:100%;width:0;background:var(--pink);transition:width .6s}
+main{position:relative;z-index:2;min-height:100vh;padding:100px 20px 55px}
+.stage{display:none;max-width:850px;margin:0 auto;text-align:center;animation:appear .65s ease}
+.stage.active{display:block}
+@keyframes appear{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+.eyebrow{font-size:11px;letter-spacing:4px;text-transform:uppercase;color:var(--rose);margin:15px 0}
+h1,h2{font-family:'Playfair Display',serif;font-weight:500}
+h1{font-size:clamp(42px,8vw,76px);line-height:1.08;margin:15px 0}
+h2{font-size:clamp(32px,6vw,49px);margin:12px 0}
+p{line-height:1.8;color:#ead9e9}
+.subtitle{max-width:520px;margin:15px auto 30px}
+button.primary{
+  border:0;border-radius:30px;padding:14px 27px;
+  color:#38113e;background:linear-gradient(120deg,#f8c8dc,#e9a3c7);
+  font-weight:700;box-shadow:0 8px 30px #e9a3c733;
   transition:.2s;
 }
-.btn:hover {transform:translateY(-3px)}
-.hero .btn,.light {background:#fff0f5;color:var(--wine)}
-.outline {
-  background:transparent;
-  color:var(--wine);
-  border:1px solid #d9b3c8;
+button.primary:hover{transform:translateY(-3px);box-shadow:0 12px 35px #e9a3c755}
+button.secondary{
+  border:1px solid #f8c8dc66;border-radius:30px;padding:12px 22px;
+  background:#ffffff0a;color:var(--pink);margin:8px;
 }
-.paper {
-  background:#fff9fc;
-  border-radius:24px;
-  padding:35px;
-  box-shadow:0 20px 60px #0003;
+.present{
+  width:150px;height:125px;margin:55px auto 35px;position:relative;
+  cursor:pointer;transition:.4s;filter:drop-shadow(0 15px 20px #0005);
 }
-.center {text-align:center;align-items:center}
-.copy {max-width:680px;margin:auto}
-.copy p {color:#674b63}
-.heading {
-  text-align:center;
-  margin-bottom:30px;
-  color:white;
+.present:hover{transform:translateY(-8px) rotate(-3deg)}
+.present .box{position:absolute;bottom:0;width:150px;height:90px;background:#d45c91;border-radius:8px}
+.present .lid{position:absolute;top:20px;left:-8px;width:166px;height:28px;background:#f0a5c5;border-radius:6px}
+.present .ribbon{position:absolute;left:66px;top:20px;width:19px;height:105px;background:#fff0f5}
+.present .bow{position:absolute;top:0;left:55px;font-size:42px;color:#fff0f5}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px;margin:35px 0}
+.card{
+  background:#ffffff0c;border:1px solid #ffffff1b;border-radius:20px;
+  padding:14px;text-align:left;transition:.25s;
 }
-.heading p {color:#f3dce8}
-.grid {
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:17px;
+.card:hover{transform:translateY(-5px);border-color:#f8c8dc88}
+.photo{
+  height:205px;border-radius:13px;background:
+  linear-gradient(145deg,#efa8cb44,#681e3b88),#51205f;
+  display:flex;align-items:center;justify-content:center;
+  text-align:center;padding:15px;color:#ffe6f1;
+  border:1px dashed #f8c8dc77;font-size:13px;
 }
-.card {
-  background:#fff9fc;
-  border-radius:18px;
-  overflow:hidden;
+.card h3{font-family:'Playfair Display',serif;font-size:21px;font-weight:500;margin:15px 3px 5px}
+.card p{font-size:13px;margin:4px 3px 10px}
+.gifts{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:17px;margin:35px 0}
+.gift{
+  min-height:190px;border-radius:20px;border:1px solid #ffffff25;
+  background:linear-gradient(145deg,#51205f,#301044);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:12px;padding:20px;transition:.25s;
 }
-.photo {
-  aspect-ratio:4/5;
-  background:linear-gradient(145deg,#f8c8dc,#b78ac6,#51205f);
-  display:grid;
-  place-items:center;
-  color:white;
-  font-size:45px;
-  text-align:center;
-  padding:15px;
+.gift:hover{transform:translateY(-5px);border-color:var(--pink)}
+.gift .emoji{font-size:55px}
+.gift span{color:var(--pink);font-size:13px}
+.gift.opened{background:linear-gradient(145deg,#681e3b,#51205f)}
+.gift-message{
+  display:none;background:#ffffff0d;border:1px solid #f8c8dc55;
+  border-radius:18px;padding:20px;margin:15px auto;max-width:550px;
 }
-.photo small {
-  display:block;
-  font:10px Arial;
-  letter-spacing:2px;
+.gift-message.show{display:block;animation:appear .4s ease}
+.cat{font-size:65px;display:block;transition:.2s}
+.cat:active{transform:scale(1.3) rotate(-10deg)}
+.cat-card{text-align:center}
+.cat-card button{margin-top:10px}
+.counter{color:var(--pink);font-size:13px;margin:15px}
+.final-photo{max-width:380px;margin:30px auto}
+.final-photo .photo{height:380px}
+.note{
+  background:#fff0f5;color:#51205f;border-radius:5px;
+  padding:28px;max-width:550px;margin:30px auto;
+  box-shadow:0 15px 50px #0004;transform:rotate(-1deg);
 }
-.cardtext {padding:17px}
-.cardtext p {font-size:13px;color:#80657e}
-.gift {
-  padding:24px 17px;
-  text-align:center;
-}
-.gift .symbol {font-size:43px}
-.gift p {font-size:13px;color:#80657e}
-.reveal {
-  display:none;
-  border-top:1px solid #efd8e4;
-  padding-top:14px;
-  font-size:14px;
-  line-height:1.7;
-  color:var(--wine);
-}
-.gift.open .reveal {display:block}
-.counter {
-  text-align:center;
-  color:white;
-  font:11px Arial;
-  letter-spacing:2px;
-  margin-top:20px;
-}
-.cats {
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:17px;
-}
-.cat {
-  background:#fff9fc;
-  border-radius:20px;
-  padding:23px;
-  text-align:center;
-}
-.catface {font-size:55px;display:block}
-.cat p {font-size:13px;color:#80657e}
-.catline {font-size:12px;color:var(--wine);min-height:25px}
-.finalphoto {
-  width:min(300px,75vw);
-  aspect-ratio:4/5;
-  margin:25px auto;
-  background:linear-gradient(145deg,#f8c8dc,#51205f);
-  border:9px solid white;
-  display:grid;
-  place-items:center;
-  color:white;
-  text-align:center;
-}
-.finalphoto span {font-size:55px}
-.actions {
-  display:flex;
-  justify-content:center;
-  gap:12px;
-  flex-wrap:wrap;
-  margin-top:30px;
-}
-.ending {color:white;text-align:center}
-.ending .paper {max-width:680px;margin:20px auto}
-.footer {
-  color:#f3dce8;
-  font:10px Arial;
-  letter-spacing:3px;
-  margin-top:35px;
-}
-.snow {
-  position:fixed;
-  inset:0;
-  pointer-events:none;
-  overflow:hidden;
-}
-.flake {
-  position:absolute;
-  top:-15px;
-  color:white;
-  animation:fall linear infinite;
-  opacity:.6;
-}
-@keyframes fall {
-  to {transform:translateY(110vh) rotate(180deg)}
-}
-@media(max-width:650px) {
-  .grid,.cats {grid-template-columns:1fr}
-  .topbar {font-size:9px}
-  main {padding-top:90px}
-  .page {min-height:80vh}
+.note p{color:#51205f}
+.hidden{display:none!important}
+footer{text-align:center;color:#c6a7c9;font-size:11px;margin-top:45px}
+@media(max-width:550px){
+  header{padding:14px 5%}
+  main{padding:90px 17px 40px}
+  .photo{height:170px}
 }
 </style>
 </head>
 <body>
-
-<div class="progress"><span id="progress"></span></div>
-<header class="topbar">
-  <span>A little something for Kavisha</span>
-  <span id="pageLabel">1 / 7</span>
+<div id="snow"></div>
+<header>
+  <div class="logo">a little something ♡</div>
+  <div class="progress" id="progressText">chapter 1 / 7</div>
 </header>
-<div class="snow" id="snow"></div>
+<div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
 
 <main>
 
-<section class="page hero active" id="page0">
-  <div class="present"></div>
-  <div class="eyebrow">Christmas surprise · 2026</div>
-  <h1>For<br>Kavisha ♡</h1>
-  <p>there's a little something i've put together for you<br>take your time and enjoy every part of it</p>
-  <button class="btn" onclick="go(1)">Open your present</button>
-  <div class="footer">MADE JUST FOR YOU ♡</div>
+<section class="stage active" id="s0">
+  <div class="eyebrow">December 25 · a little christmas surprise</div>
+  <h1>merry christmas,<br><i>Kavisha</i></h1>
+  <p class="subtitle">i made something for you. take your time and explore everything ♡</p>
+  <div class="present" onclick="go(1)" role="button" aria-label="Open present">
+    <div class="box"></div><div class="lid"></div>
+    <div class="ribbon"></div><div class="bow">♧</div>
+  </div>
+  <button class="primary" onclick="go(1)">open your present</button>
+  <p style="font-size:12px;margin-top:20px;color:#c6a7c9">made with a little extra effort ♡</p>
 </section>
 
-<section class="page center" id="page1">
-  <div class="paper copy">
-    <div class="eyebrow">A little note</div>
-    <h2>Before you begin...</h2>
-    <p>merry christmas, kavisha ♡</p>
-    <p>i wanted to make you something you could explore, rather than just give you another ordinary present. so take a look around, open the surprises and enjoy the little details</p>
-    <p>there's no rush — everything is waiting for you</p>
-    <button class="btn" onclick="go(2)">Let's go</button>
+<section class="stage" id="s1">
+  <div class="eyebrow">chapter one · before anything else</div>
+  <h2>this is for you</h2>
+  <p class="subtitle">not a normal present, and definitely not something you can unwrap. i wanted to make you something you could explore, with little surprises along the way.</p>
+  <div class="note">
+    <p>♡</p>
+    <h2 style="font-size:28px">a little note</h2>
+    <p>[YOUR PERSONAL WELCOME MESSAGE GOES HERE]</p>
   </div>
+  <button class="primary" onclick="go(2)">let's go →</button>
 </section>
 
-<section class="page" id="page2">
-  <div class="heading">
-    <div class="eyebrow">Chapter one</div>
-    <h2>Little moments</h2>
-    <p>some memories deserve their own little space</p>
+<section class="stage" id="s2">
+  <div class="eyebrow">chapter two · little memories</div>
+  <h2>moments worth keeping</h2>
+  <p class="subtitle">some pictures, some memories, and a few things that deserve their own little space</p>
+  <div class="cards">
+    <div class="card"><div class="photo">PHOTO 1<br>Roblox screenshot</div><h3>the iconic moment</h3><p>[YOUR CAPTION HERE]</p></div>
+    <div class="card"><div class="photo">PHOTO 2<br>Her side profile</div><h3>one of my favourites</h3><p>[YOUR CAPTION HERE]</p></div>
+    <div class="card"><div class="photo">PHOTO 3<br>Pink towel picture</div><h3>this one ♡</h3><p>[YOUR CAPTION HERE]</p></div>
   </div>
-  <div class="grid">
-    <article class="card">
-      <div class="photo">♡<small>YOUR PHOTO HERE</small></div>
-      <div class="cardtext">
-        <h3>One of my favourites</h3>
-        <p>Add a favourite memory here</p>
-      </div>
-    </article>
-    <article class="card">
-      <div class="photo">✧<small>YOUR PHOTO HERE</small></div>
-      <div class="cardtext">
-        <h3>A moment to keep</h3>
-        <p>Add another photo and caption</p>
-      </div>
-    </article>
-    <article class="card">
-      <div class="photo">☾<small>YOUR PHOTO HERE</small></div>
-      <div class="cardtext">
-        <h3>Just us</h3>
-        <p>Add an inside joke or memory</p>
-      </div>
-    </article>
-  </div>
-  <div class="actions">
-    <button class="btn" onclick="go(3)">Find the surprises</button>
-  </div>
+  <button class="primary" onclick="go(3)">next surprise →</button>
 </section>
 
-<section class="page" id="page3">
-  <div class="heading">
-    <div class="eyebrow">Chapter two</div>
-    <h2>Three little surprises</h2>
-    <p>open each present to see what's inside</p>
+<section class="stage" id="s3">
+  <div class="eyebrow">chapter three · pick a present</div>
+  <h2>three little surprises</h2>
+  <p class="subtitle">you have three presents to open. tap each one to reveal what's inside</p>
+  <div class="gifts">
+    <button class="gift" id="gift0" onclick="openGift(0)"><span class="emoji">🎁</span><strong>present one</strong><span>tap to open</span></button>
+    <button class="gift" id="gift1" onclick="openGift(1)"><span class="emoji">🎀</span><strong>present two</strong><span>tap to open</span></button>
+    <button class="gift" id="gift2" onclick="openGift(2)"><span class="emoji">💌</span><strong>present three</strong><span>tap to open</span></button>
   </div>
-  <div class="grid">
-    <article class="card gift" id="gift0">
-      <div class="symbol">🎁</div>
-      <h3>Something sweet</h3>
-      <p>a little reminder for you</p>
-      <button class="btn" onclick="openGift(0)">Open present</button>
-      <div class="reveal">you make ordinary days feel a little more special ♡</div>
-    </article>
-    <article class="card gift" id="gift1">
-      <div class="symbol">🎀</div>
-      <h3>A tiny secret</h3>
-      <p>there's a message waiting inside</p>
-      <button class="btn" onclick="openGift(1)">Open present</button>
-      <div class="reveal">my favourite memories are often the simplest ones — just spending time together</div>
-    </article>
-    <article class="card gift" id="gift2">
-      <div class="symbol">💌</div>
-      <h3>One more thing</h3>
-      <p>save this one for last if you like</p>
-      <button class="btn" onclick="openGift(2)">Open present</button>
-      <div class="reveal">i hope this makes you smile today. you deserve lovely things</div>
-    </article>
-  </div>
-  <div class="counter" id="counter">0 of 3 surprises opened</div>
-  <div class="actions">
-    <button class="btn" id="giftNext" disabled style="opacity:.4">Open all three to continue</button>
-  </div>
+  <div id="giftMessage" class="gift-message"></div>
+  <div class="counter" id="giftCounter">0 / 3 presents opened</div>
+  <button class="primary" id="giftNext" disabled onclick="go(4)" style="opacity:.4">continue when all are open</button>
 </section>
 
-<section class="page" id="page4">
-  <div class="heading">
-    <div class="eyebrow">A little extra</div>
-    <h2>Visitors have arrived</h2>
-    <p>give these little guests a pet — they might have something to say</p>
+<section class="stage" id="s4">
+  <div class="eyebrow">chapter four · tiny companions</div>
+  <h2>meet the little visitors</h2>
+  <p class="subtitle">they've been waiting here for you. tap to give them a little attention</p>
+  <div class="cards">
+    <div class="card cat-card"><span class="cat" id="cat0">🐈</span><h3>Mochi</h3><p id="catText0">mochi is waiting...</p><button class="secondary" onclick="pet(0)">pet mochi</button></div>
+    <div class="card cat-card"><span class="cat" id="cat1">🐈‍⬛</span><h3>Midnight</h3><p id="catText1">midnight is being mysterious</p><button class="secondary" onclick="pet(1)">pet midnight</button></div>
+    <div class="card cat-card"><span class="cat" id="cat2">🐱</span><h3>Peaches</h3><p id="catText2">peaches wants attention</p><button class="secondary" onclick="pet(2)">pet peaches</button></div>
   </div>
-  <div class="cats">
-    <article class="cat">
-      <span class="catface">🐈</span>
-      <h3>Mochi</h3>
-      <p>very sleepy, very soft</p>
-      <button class="btn outline" onclick="pet(0)">Pet Mochi</button>
-      <div class="catline" id="cat0"></div>
-    </article>
-    <article class="cat">
-      <span class="catface">🐈‍⬛</span>
-      <h3>Midnight</h3>
-      <p>acts mysterious, wants attention</p>
-      <button class="btn outline" onclick="pet(1)">Pet Midnight</button>
-      <div class="catline" id="cat1"></div>
-    </article>
-    <article class="cat">
-      <span class="catface">🐱</span>
-      <h3>Peaches</h3>
-      <p>has absolutely no personal space</p>
-      <button class="btn outline" onclick="pet(2)">Pet Peaches</button>
-      <div class="catline" id="cat2"></div>
-    </article>
-  </div>
-  <div class="actions">
-    <button class="btn" onclick="go(5)">One last surprise</button>
-  </div>
+  <button class="primary" onclick="go(5)">next →</button>
 </section>
 
-<section class="page center" id="page5">
-  <div class="paper copy">
-    <div class="eyebrow">Just for you</div>
-    <h2>A photo to remember</h2>
-    <div class="finalphoto">
-      <div><span>♡</span><br>YOUR SPECIAL PHOTO HERE</div>
-    </div>
-    <p>replace this space with the final photo you wanted her to see</p>
-    <button class="btn" onclick="go(6)">Read your final message</button>
+<section class="stage" id="s5">
+  <div class="eyebrow">chapter five · something new</div>
+  <h2>more memories to come</h2>
+  <p class="subtitle">this space is waiting for the pictures you'll send later. we'll add them here when they're ready ♡</p>
+  <div class="cards">
+    <div class="card"><div class="photo">NEW PHOTO 1<br>waiting to be added</div><h3>a new memory</h3><p>[CAPTION TO ADD LATER]</p></div>
+    <div class="card"><div class="photo">NEW PHOTO 2<br>waiting to be added</div><h3>another little moment</h3><p>[CAPTION TO ADD LATER]</p></div>
+    <div class="card"><div class="photo">NEW PHOTO 3<br>optional extra</div><h3>one more</h3><p>[CAPTION TO ADD LATER]</p></div>
   </div>
+  <button class="primary" onclick="go(6)">one last thing →</button>
 </section>
 
-<section class="page ending center" id="page6">
-  <div class="eyebrow">The last little note</div>
-  <h1>Merry<br>Christmas,<br>Kavisha ♡</h1>
-  <p>i hope you loved this little thing i made for you</p>
-  <div class="paper">
-    <h2 style="color:#681e3b">To you</h2>
-    <p>thank you for being part of my life and for all the memories we've made. i hope this christmas brings you so much happiness, and that you know how special you are to me</p>
-    <p>with love, always ♡</p>
-  </div>
-  <div class="actions">
-    <button class="btn light" onclick="restart()">Experience it again</button>
-  </div>
-  <div class="footer">YOU REACHED THE END · MADE FOR KAVISHA</div>
+<section class="stage" id="s6">
+  <div class="eyebrow">the final reveal</div>
+  <h1>and finally...</h1>
+  <p class="subtitle">save this moment for last</p>
+  <div class="final-photo"><div class="photo">YOUR FINAL PHOTO<br>will be revealed here</div></div>
+  <button class="primary" onclick="go(7)">reveal the last message</button>
 </section>
 
+<section class="stage" id="s7">
+  <div class="eyebrow">the end · but a memory to keep</div>
+  <h1>merry christmas ♡</h1>
+  <div class="note">
+    <h2 style="font-size:30px">for Kavisha</h2>
+    <p>[YOUR FINAL CHRISTMAS MESSAGE GOES HERE]</p>
+    <p>♡</p>
+  </div>
+  <p>that's the whole little surprise. hope you liked it</p>
+  <button class="secondary" onclick="restart()">experience it again ↻</button>
+</section>
+
+<footer>made with care · christmas 2026 ♡</footer>
 </main>
 
 <script>
 let current=0;
-let opened=new Set();
-let petCounts=[0,0,0];
-
-const labels=[
-  "The beginning","A little note","Little moments",
-  "Three surprises","Visitors","Photo reveal","The final note"
+const total=8;
+const opened=new Set();
+const messages=[
+  "SURPRISE ONE ♡<br>[YOUR MESSAGE OR PHOTO GOES HERE]",
+  "SURPRISE TWO ♡<br>[YOUR MESSAGE OR PHOTO GOES HERE]",
+  "SURPRISE THREE ♡<br>[YOUR MESSAGE OR PHOTO GOES HERE]"
 ];
-
-function go(n) {
-  if(n===4 && opened.size!==3) return;
-  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
-  document.getElementById("page"+n).classList.add("active");
+function go(n){
+  if(n<0||n>=total)return;
+  document.querySelectorAll('.stage').forEach(s=>s.classList.remove('active'));
+  document.getElementById('s'+n).classList.add('active');
   current=n;
-  document.getElementById("pageLabel").textContent=(n+1)+" / 7";
-  document.getElementById("progress").style.width=((n+1)/7*100)+"%";
-  window.scrollTo({top:0,behavior:"smooth"});
+  document.getElementById('progressText').textContent=`chapter ${n+1} / ${total}`;
+  document.getElementById('progressFill').style.width=((n+1)/total*100)+'%';
+  window.scrollTo({top:0,behavior:'smooth'});
 }
-
-function openGift(i) {
-  if(opened.has(i)) return;
-  opened.add(i);
-  const card=document.getElementById("gift"+i);
-  card.classList.add("open");
-  card.querySelector("button").textContent="Opened ♡";
-  document.getElementById("counter").textContent=opened.size+" of 3 surprises opened";
-
-  if(opened.size===3) {
-    const btn=document.getElementById("giftNext");
-    btn.disabled=false;
-    btn.style.opacity="1";
-    btn.textContent="Continue ♡";
-    btn.onclick=()=>go(4);
+function openGift(n){
+  if(opened.has(n))return;
+  opened.add(n);
+  const gift=document.getElementById('gift'+n);
+  gift.classList.add('opened');
+  gift.querySelector('.emoji').textContent='💝';
+  gift.querySelector('span:last-child').textContent='opened!';
+  document.getElementById('giftMessage').innerHTML=messages[n];
+  document.getElementById('giftMessage').classList.add('show');
+  document.getElementById('giftCounter').textContent=opened.size+' / 3 presents opened';
+  if(opened.size===3){
+    const next=document.getElementById('giftNext');
+    next.disabled=false;
+    next.style.opacity='1';
+    next.textContent='all opened — continue →';
   }
 }
-
-const catLines=[
-  ["purr purr… excellent petting technique ♡","Mochi has decided you may stay"],
-  ["Midnight pretends not to care. Midnight cares.","a tiny purr has escaped"],
-  ["Peaches would like you to know you are now best friends","one more pet? obviously"]
+const catMessages=[
+  ['mochi says hello ♡','mochi is very happy','mochi wants another pet'],
+  ['midnight approves','midnight is purring','midnight says hi'],
+  ['peaches is excited','peaches loves attention','peaches says merry christmas']
 ];
-
-function pet(i) {
-  document.getElementById("cat"+i).textContent=
-    catLines[i][petCounts[i]++%2];
-
-  document.querySelectorAll(".catface")[i].animate([
-    {transform:"scale(1)"},
-    {transform:"scale(1.2) rotate(-8deg)"},
-    {transform:"scale(1)"}
-  ],{duration:420});
+const petCounts=[0,0,0];
+function pet(n){
+  const count=petCounts[n]++;
+  document.getElementById('catText'+n).textContent=catMessages[n][count%3];
+  const cat=document.getElementById('cat'+n);
+  cat.animate([{transform:'scale(1)'},{transform:'scale(1.3) rotate(-8deg)'},{transform:'scale(1)'}],{duration:400});
 }
-
-function restart() {
+function restart(){
   opened.clear();
-  petCounts=[0,0,0];
-
-  document.querySelectorAll(".gift").forEach(card=>{
-    card.classList.remove("open");
-    card.querySelector("button").textContent="Open present";
+  petCounts.fill(0);
+  document.querySelectorAll('.gift').forEach((g,i)=>{
+    g.classList.remove('opened');
+    g.querySelector('.emoji').textContent=['🎁','🎀','💌'][i];
+    g.querySelector('span:last-child').textContent='tap to open';
   });
-
-  document.getElementById("counter").textContent="0 of 3 surprises opened";
-
-  const btn=document.getElementById("giftNext");
-  btn.disabled=true;
-  btn.style.opacity=".4";
-  btn.textContent="Open all three to continue";
-  btn.onclick=null;
-
-  document.querySelectorAll(".catline").forEach(x=>x.textContent="");
+  document.getElementById('giftMessage').classList.remove('show');
+  document.getElementById('giftCounter').textContent='0 / 3 presents opened';
+  document.getElementById('giftNext').disabled=true;
+  document.getElementById('giftNext').style.opacity='.4';
+  document.getElementById('giftNext').textContent='continue when all are open';
+  catMessages.forEach((_,i)=>{
+    document.getElementById('catText'+i).textContent=['mochi is waiting...','midnight is being mysterious','peaches wants attention'][i];
+  });
   go(0);
 }
-
-// Decorative snowfall
-const snow=document.getElementById("snow");
-
-for(let i=0;i<25;i++) {
-  const flake=document.createElement("span");
-  flake.className="flake";
-  flake.textContent=i%2?"✦":"•";
-  flake.style.left=Math.random()*100+"%";
-  flake.style.animationDuration=(9+Math.random()*12)+"s";
-  flake.style.animationDelay=(-Math.random()*18)+"s";
-  flake.style.fontSize=(7+Math.random()*9)+"px";
-  snow.appendChild(flake);
+for(let i=0;i<32;i++){
+  const f=document.createElement('div');
+  f.className='flake';
+  f.textContent='❄';
+  f.style.left=Math.random()*100+'%';
+  f.style.animationDuration=(7+Math.random()*10)+'s';
+  f.style.animationDelay=(-Math.random()*15)+'s';
+  f.style.fontSize=(8+Math.random()*12)+'px';
+  document.getElementById('snow').appendChild(f);
 }
 </script>
 </body>
