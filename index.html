@@ -5,861 +5,369 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Christmas for Kavisha ♡</title>
-
 <style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap');
-
 :root {
-  --pink:#f8c8dc;
-  --rose:#efa8cb;
+  --pink:#F8C8DC;
+  --rose:#EFA8CB;
   --purple:#301044;
-  --plum:#51205f;
-  --burgundy:#681e3b;
-  --white:#fff0f5;
+  --plum:#51205F;
+  --burgundy:#681E3B;
+  --white:#FFF0F5;
 }
-
 *{box-sizing:border-box}
-
 body{
   margin:0;
-  color:var(--white);
-  font-family:'DM Sans',sans-serif;
-  background:radial-gradient(ellipse at top,#51205f 0%,#301044 48%,#160b20 100%);
   min-height:100vh;
+  color:var(--white);
+  font-family:Georgia,serif;
+  background:radial-gradient(ellipse at top,#71345f 0%,#35133f 48%,#190d29 100%);
   overflow-x:hidden;
 }
-
-button{font:inherit;cursor:pointer}
-
-#snow,#particles{
-  position:fixed;
-  inset:0;
-  pointer-events:none;
-  z-index:1;
-  overflow:hidden;
+#snow,.hearts{
+  position:fixed;inset:0;pointer-events:none;z-index:0;
 }
-
-.flake{
-  position:absolute;
-  top:-20px;
-  color:white;
-  opacity:.55;
-  animation:fall linear infinite;
+.snowflake{
+  position:absolute;top:-20px;color:#fff;
+  animation:fall linear infinite;opacity:.7;
 }
-
-@keyframes fall{
-  to{transform:translateY(110vh) rotate(360deg)}
-}
-
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
 .heart{
-  position:absolute;
-  bottom:-30px;
-  animation:floatUp linear forwards;
-  opacity:0;
+  position:absolute;bottom:-30px;
+  animation:rise 8s linear infinite;opacity:.45;
 }
-
-@keyframes floatUp{
-  10%{opacity:.8}
-  100%{transform:translateY(-110vh) rotate(35deg);opacity:0}
-}
-
+@keyframes rise{to{transform:translateY(-110vh) rotate(30deg);opacity:0}}
 header{
-  position:fixed;
-  z-index:5;
-  top:0;
-  left:0;
-  width:100%;
-  padding:17px 6%;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  background:#1b0b24aa;
-  backdrop-filter:blur(12px);
-  border-bottom:1px solid #ffffff16;
+  position:fixed;top:0;left:0;right:0;z-index:10;
+  padding:14px 6%;display:flex;justify-content:space-between;
+  align-items:center;background:#210e2dcc;backdrop-filter:blur(12px);
 }
-
-.logo{
-  font-family:'Playfair Display',serif;
-  color:var(--pink);
-  font-size:19px;
-}
-
-.progress{font-size:12px;color:#e8c9df}
-
-.progress-track{
-  height:3px;
-  background:#ffffff20;
-  position:fixed;
-  top:59px;
-  left:0;
-  width:100%;
-  z-index:6;
-}
-
-.progress-fill{
-  height:100%;
-  width:0;
-  background:var(--pink);
-  transition:width .7s ease;
-  box-shadow:0 0 12px var(--pink);
-}
-
-main{
-  position:relative;
-  z-index:2;
-  min-height:100vh;
-  padding:100px 20px 55px;
-}
-
+header strong{letter-spacing:2px;color:var(--pink)}
+.progress{height:3px;background:#ffffff22;position:fixed;top:53px;left:0;right:0;z-index:11}
+#bar{height:100%;width:12.5%;background:var(--pink);transition:width .5s}
+main{position:relative;z-index:1;padding:90px 20px 50px}
 .stage{
-  display:none;
-  max-width:850px;
-  margin:0 auto;
-  text-align:center;
+  display:none;max-width:900px;margin:auto;min-height:75vh;
+  text-align:center;align-items:center;justify-content:center;
+  flex-direction:column;animation:appear .65s ease both;
 }
-
-.stage.active{
-  display:block;
-  animation:stageEnter .75s cubic-bezier(.2,.8,.2,1) both;
+.stage.active{display:flex}
+@keyframes appear{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+.eyebrow{letter-spacing:4px;text-transform:uppercase;color:var(--pink);font-size:12px}
+h1{font-size:clamp(38px,7vw,68px);margin:15px 0;color:#fff0f7}
+h2{font-size:clamp(30px,5vw,45px);margin:12px 0}
+p{line-height:1.7;color:#f8dfed}
+.subtitle{max-width:570px;font-size:17px}
+button{
+  border:1px solid #f8c8dc88;background:linear-gradient(135deg,#efabc9,#b65e91);
+  color:#321332;padding:13px 25px;border-radius:30px;
+  font-weight:bold;cursor:pointer;transition:.25s;font-size:14px;
 }
-
-@keyframes stageEnter{
-  from{opacity:0;transform:translateY(35px) scale(.98);filter:blur(5px)}
-  to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}
-}
-
-.eyebrow{
-  font-size:11px;
-  letter-spacing:4px;
-  text-transform:uppercase;
-  color:var(--rose);
-  margin:15px 0;
-}
-
-h1,h2{
-  font-family:'Playfair Display',serif;
-  font-weight:500;
-}
-
-h1{
-  font-size:clamp(42px,8vw,76px);
-  line-height:1.08;
-  margin:15px 0;
-}
-
-h2{
-  font-size:clamp(32px,6vw,49px);
-  margin:12px 0;
-}
-
-p{line-height:1.8;color:#ead9e9}
-
-.subtitle{
-  max-width:520px;
-  margin:15px auto 30px;
-}
-
-button.primary{
-  border:0;
-  border-radius:30px;
-  padding:14px 27px;
-  color:#38113e;
-  background:linear-gradient(120deg,#f8c8dc,#e9a3c7);
-  font-weight:700;
-  box-shadow:0 8px 30px #e9a3c733;
-  transition:transform .25s,box-shadow .25s;
-}
-
-button.primary:hover{
-  transform:translateY(-4px) scale(1.03);
-  box-shadow:0 12px 35px #e9a3c777;
-}
-
-button.primary:active{transform:scale(.96)}
-
-button.secondary{
-  border:1px solid #f8c8dc66;
-  border-radius:30px;
-  padding:12px 22px;
-  background:#ffffff0a;
-  color:var(--pink);
-  margin:8px;
-  transition:.25s;
-}
-
-button.secondary:hover{
-  background:#f8c8dc22;
-  transform:translateY(-3px);
-}
-
+button:hover{transform:translateY(-3px) scale(1.04);box-shadow:0 10px 30px #eaa5ca44}
+button:disabled{opacity:.3;cursor:not-allowed;transform:none}
 .present{
-  width:150px;
-  height:125px;
-  margin:55px auto 35px;
-  position:relative;
-  cursor:pointer;
-  filter:drop-shadow(0 15px 20px #0005);
-  animation:presentFloat 3s ease-in-out infinite;
+  font-size:110px;cursor:pointer;display:inline-block;
+  animation:float 2.5s ease-in-out infinite;
+  filter:drop-shadow(0 15px 22px #0005);
 }
-
-@keyframes presentFloat{
-  0%,100%{transform:translateY(0) rotate(0)}
-  50%{transform:translateY(-12px) rotate(2deg)}
+@keyframes float{50%{transform:translateY(-13px) rotate(3deg)}}
+.present.open{animation:openbox .7s ease forwards}
+@keyframes openbox{50%{transform:scale(1.3) rotate(-12deg)}100%{transform:scale(.2);opacity:0}}
+.panel{
+  width:min(100%,650px);padding:30px;
+  border:1px solid #f8c8dc55;border-radius:25px;
+  background:#ffffff0d;box-shadow:0 20px 60px #0002;
+  backdrop-filter:blur(8px);
 }
-
-.present:hover{animation:presentWobble .5s ease}
-
-@keyframes presentWobble{
-  0%,100%{transform:rotate(0)}
-  25%{transform:rotate(-9deg)}
-  75%{transform:rotate(9deg)}
-}
-
-.present .box{
-  position:absolute;
-  bottom:0;
-  width:150px;
-  height:90px;
-  background:#d45c91;
-  border-radius:8px;
-}
-
-.present .lid{
-  position:absolute;
-  top:20px;
-  left:-8px;
-  width:166px;
-  height:28px;
-  background:#f0a5c5;
-  border-radius:6px;
-}
-
-.present .ribbon{
-  position:absolute;
-  left:66px;
-  top:20px;
-  width:19px;
-  height:105px;
-  background:#fff0f5;
-}
-
-.present .bow{
-  position:absolute;
-  top:0;
-  left:55px;
-  font-size:42px;
-  color:#fff0f5;
-}
-
-.present.opening{
-  animation:presentOpen .7s ease forwards;
-}
-
-@keyframes presentOpen{
-  50%{transform:scale(1.3) rotate(12deg);opacity:1}
-  100%{transform:scale(.2) translateY(-100px);opacity:0}
-}
-
-.note{
-  background:#fff0f5;
-  color:#51205f;
-  border-radius:5px;
-  padding:28px;
-  max-width:550px;
-  margin:30px auto;
-  box-shadow:0 15px 50px #0004;
-  transform:rotate(-1deg);
-  transition:transform .3s;
-}
-
-.note:hover{transform:rotate(0) translateY(-4px)}
-.note p{color:#51205f}
-
-.memory-layout{
-  display:grid;
-  grid-template-columns:1.1fr .9fr;
-  gap:20px;
-  margin:35px 0;
-  align-items:stretch;
-}
-
-.memory-image{
-  min-height:400px;
-  border-radius:22px;
-  border:1px dashed #f8c8dc88;
-  background:linear-gradient(145deg,#efa8cb44,#681e3b88),#51205f;
-  display:flex;
-  flex-direction:column;
-  justify-content:center;
-  align-items:center;
-  padding:20px;
-  box-shadow:0 15px 45px #0003;
-  animation:softGlow 4s ease-in-out infinite;
-}
-
-@keyframes softGlow{
-  0%,100%{box-shadow:0 15px 45px #0003}
-  50%{box-shadow:0 15px 45px #efa8cb33}
-}
-
-.memory-image .placeholder-icon{font-size:55px;margin-bottom:15px}
-
-.memory-texts{
-  display:flex;
-  flex-direction:column;
-  gap:18px;
-}
-
-.memory-text{
-  flex:1;
-  min-height:175px;
-  background:linear-gradient(145deg,#ffffff15,#ffffff07);
-  border:1px solid #f8c8dc44;
-  border-radius:20px;
-  padding:25px;
-  display:flex;
-  flex-direction:column;
-  justify-content:center;
-  text-align:left;
-  transition:.3s;
-}
-
-.memory-text:hover{
-  transform:translateX(6px);
-  border-color:var(--pink);
-  background:#ffffff19;
-}
-
-.memory-text .small-icon{font-size:25px}
-.memory-text h3{
-  font-family:'Playfair Display',serif;
-  font-size:23px;
-  font-weight:500;
-  margin:12px 0 3px;
-}
-.memory-text p{font-size:13px;margin:5px 0}
-
-.gifts{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
-  gap:17px;
-  margin:35px 0;
-}
-
-.gift{
-  min-height:190px;
-  border-radius:20px;
-  border:1px solid #ffffff25;
-  background:linear-gradient(145deg,#51205f,#301044);
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-  gap:12px;
-  padding:20px;
-  color:white;
-  transition:transform .3s,border-color .3s,background .3s;
-}
-
-.gift:hover{
-  transform:translateY(-8px) scale(1.02);
-  border-color:var(--pink);
-}
-
-.gift .emoji{
-  font-size:55px;
-  display:block;
-  animation:giftPulse 2s ease-in-out infinite;
-}
-
-@keyframes giftPulse{
-  0%,100%{transform:rotate(-4deg) scale(1)}
-  50%{transform:rotate(4deg) scale(1.1)}
-}
-
-.gift.opened{
-  background:linear-gradient(145deg,#681e3b,#51205f);
-  border-color:var(--pink);
-}
-
-.gift.opened .emoji{animation:giftPop .5s ease}
-
-@keyframes giftPop{
-  50%{transform:scale(1.5) rotate(15deg)}
-}
-
-.gift span:last-child{color:var(--pink);font-size:13px}
-
-.gift-message{
-  display:none;
-  background:#ffffff0d;
-  border:1px solid #f8c8dc55;
-  border-radius:18px;
-  padding:20px;
-  margin:15px auto;
-  max-width:550px;
-}
-
-.gift-message.show{display:block;animation:stageEnter .5s ease}
-
-.counter{color:var(--pink);font-size:13px;margin:15px}
-
-.cat{
-  font-size:65px;
-  display:block;
-  transition:.2s;
-  cursor:pointer;
-}
-
-.cat-card{
-  text-align:center;
-  background:#ffffff0c;
-  border:1px solid #ffffff1b;
-  border-radius:20px;
-  padding:20px;
-  transition:.3s;
-}
-
-.cat-card:hover{
-  transform:translateY(-7px);
-  border-color:#f8c8dc88;
-}
-
-.cat-card h3{
-  font-family:'Playfair Display',serif;
-  font-size:22px;
-  font-weight:500;
-}
-
-.cat-card p{font-size:13px}
-
-.cat-card button{margin-top:10px}
-
-.cards{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
-  gap:18px;
-  margin:35px 0;
-}
-
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:17px;width:100%;margin:25px 0}
 .card{
-  background:#ffffff0c;
-  border:1px solid #ffffff1b;
-  border-radius:20px;
-  padding:14px;
-  text-align:left;
+  background:#ffffff12;border:1px solid #f8c8dc44;
+  padding:12px;border-radius:18px;transition:.3s;
+}
+.card:hover{transform:translateY(-7px) rotate(-1deg);background:#ffffff20}
+.photo{
+  height:190px;border-radius:12px;background:linear-gradient(145deg,#7e456e,#3a1b4c);
+  display:flex;align-items:center;justify-content:center;
+  color:#f8c8dc;text-align:center;padding:12px;
+  border:1px dashed #f8c8dc88;font-size:13px;
+}
+.card p{font-size:13px;margin-bottom:3px}
+.gifts{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;width:100%;margin:25px 0}
+.gift{
+  padding:23px 10px;border:1px solid #f8c8dc55;
+  border-radius:20px;background:#ffffff0c;cursor:pointer;
   transition:.3s;
 }
-
-.card:hover{
-  transform:translateY(-6px);
-  border-color:#f8c8dc88;
+.gift:hover{transform:translateY(-8px);background:#ffffff20}
+.gift .emoji{font-size:57px;display:block;animation:float 2.8s infinite}
+.gift.opened{border-color:var(--pink);background:#efabc922}
+.gift small{display:block;margin-top:10px;color:var(--pink);letter-spacing:1px}
+#giftReveal{
+  display:none;width:min(100%,570px);margin:5px auto 25px;
+  padding:25px;border-radius:22px;background:#ffffff12;
+  border:1px solid #f8c8dc66;animation:appear .5s ease;
 }
-
-.photo{
-  min-height:205px;
-  border-radius:13px;
-  background:linear-gradient(145deg,#efa8cb44,#681e3b88),#51205f;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  text-align:center;
-  padding:15px;
-  color:#ffe6f1;
-  border:1px dashed #f8c8dc77;
-  font-size:13px;
+#giftReveal.show{display:block}
+.gift-photo-placeholder{
+  border:1px dashed #f8c8dc99;border-radius:16px;
+  min-height:250px;padding:20px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:#ffffff0b;
 }
-
-.card h3{
-  font-family:'Playfair Display',serif;
-  font-size:21px;
-  font-weight:500;
-  margin:15px 3px 5px;
+.gift-photo-placeholder .camera{font-size:48px}
+.gift-photo-placeholder strong{color:var(--pink);letter-spacing:2px;margin:12px}
+.gift-photo-placeholder p{margin:5px}
+.catrow{display:flex;gap:25px;justify-content:center;flex-wrap:wrap;margin:25px}
+.cat{
+  font-size:65px;cursor:pointer;transition:.2s;
+  display:flex;flex-direction:column;align-items:center;
 }
-
-.card p{font-size:13px;margin:4px 3px 10px}
-
-.final-photo{max-width:380px;margin:30px auto}
-.final-photo .photo{height:380px}
-
-footer{
-  text-align:center;
-  color:#c6a7c9;
-  font-size:11px;
-  margin-top:45px;
+.cat:hover{transform:scale(1.15)}
+.cat span{font-size:13px;color:var(--pink);margin-top:7px}
+.cat.petted{animation:bounce .5s}
+@keyframes bounce{50%{transform:translateY(-20px) rotate(8deg)}}
+.newphotos{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;width:100%;margin:20px 0}
+.final-photo{
+  width:min(100%,430px);height:360px;margin:20px auto;
+  border-radius:22px;border:1px dashed #f8c8dc99;
+  background:#ffffff0c;display:flex;align-items:center;justify-content:center;
+  padding:20px;color:var(--pink);
 }
-
-@media(max-width:600px){
-  header{padding:14px 5%}
-  main{padding:90px 17px 40px}
-  .memory-layout{grid-template-columns:1fr}
-  .memory-image{min-height:280px}
-  .memory-text{min-height:140px}
-  .photo{min-height:170px}
+footer{color:#d9b1ca;font-size:12px;margin-top:25px}
+@media(max-width:650px){
+  .cards,.gifts,.newphotos{grid-template-columns:1fr}
+  .photo{height:220px}
+  .gift{padding:15px}
+  .gift .emoji{font-size:45px}
+  main{padding-left:15px;padding-right:15px}
 }
 </style>
 </head>
-
 <body>
 <div id="snow"></div>
-<div id="particles"></div>
+<div class="hearts" id="hearts"></div>
 
 <header>
-  <div class="logo">a little something ♡</div>
-  <div class="progress" id="progressText">chapter 1 / 8</div>
+  <strong>FOR KAVISHA ♡</strong>
+  <span>christmas 2026 ✦</span>
 </header>
-
-<div class="progress-track">
-  <div class="progress-fill" id="progressFill"></div>
-</div>
+<div class="progress"><div id="bar"></div></div>
 
 <main>
-
-<!-- 1: OPENING -->
 <section class="stage active" id="s0">
-  <div class="eyebrow">December 25 · a little christmas surprise</div>
-  <h1>merry christmas,<br><i>Kavisha</i></h1>
-  <p class="subtitle">i made something for you. take your time and explore everything ♡</p>
-
-  <div class="present" id="openingPresent" onclick="openPresent()" role="button" aria-label="Open present">
-    <div class="box"></div>
-    <div class="lid"></div>
-    <div class="ribbon"></div>
-    <div class="bow">♧</div>
-  </div>
-
-  <button class="primary" onclick="openPresent()">open your present</button>
-  <p style="font-size:12px;margin-top:20px;color:#c6a7c9">made with a little extra effort ♡</p>
+  <div class="eyebrow">a little christmas surprise</div>
+  <h1>merry christmas,<br>Kavisha ♡</h1>
+  <p class="subtitle">i made something for you. there's a little surprise waiting inside</p>
+  <div class="present" id="present" onclick="openPresent()">🎁</div>
+  <p>tap the present to open</p>
 </section>
 
-<!-- 2: WELCOME -->
 <section class="stage" id="s1">
-  <div class="eyebrow">chapter one · before anything else</div>
-  <h2>this is for you</h2>
-  <p class="subtitle">not a normal present, and definitely not something you can unwrap. i wanted to make you something you could explore, with little surprises along the way.</p>
-
-  <div class="note">
-    <p>♡</p>
-    <h2 style="font-size:28px">a little note</h2>
-    <p>[YOUR PERSONAL WELCOME MESSAGE GOES HERE]</p>
+  <div class="eyebrow">before anything else</div>
+  <h2>hey you ♡</h2>
+  <div class="panel">
+    <p>merry christmas Kavisha</p>
+    <p>[WRITE YOUR WELCOME MESSAGE HERE]</p>
+    <p>i put a few things together for you. take your time and open everything</p>
   </div>
-
-  <button class="primary" onclick="go(2)">let's go →</button>
+  <button onclick="go(2)">let's go ♡</button>
 </section>
 
-<!-- 3: MEMORIES: ONE IMAGE + TWO TEXTS -->
 <section class="stage" id="s2">
-  <div class="eyebrow">chapter two · little memories</div>
-  <h2>moments worth keeping</h2>
-  <p class="subtitle">some moments deserve their own little space</p>
-
-  <div class="memory-layout">
-    <div class="memory-image">
-      <div class="placeholder-icon">📷</div>
-      <strong>PHOTO PLACEHOLDER</strong>
-      <p>fuck me ♡</p>
-      <p style="font-size:12px">AWW LOOK HOW CUTE MY BABY LOOKS</p>
+  <div class="eyebrow">little moments</div>
+  <h2>some memories ♡</h2>
+  <p>three little pictures i wanted to include</p>
+  <div class="cards">
+    <div class="card">
+      <div class="photo">📷<br>Mommy Moment</div>
+      <p>OOU SHII HI MOMMY♡</p>
     </div>
-
-    <div class="memory-texts">
-      <div class="memory-text">
-        <span class="small-icon">🎮</span>
-        <h3>the iconic moment</h3>
-        <p>Mommy Moment</p>
-        <p>TOO BAD ROBLOX DIDNT LET IT GO THROUGH</p>
-      </div>
-
-      <div class="memory-text">
-        <span class="small-icon">♡</span>
-        <h3>one of my favourites</h3>
-        <p>THATS MY GIRLFRIEND</p>
-        <p>SUCH A DIVA!</p>
-      </div>
+    <div class="card">
+      <div class="photo">📷<br>OAIWIFNIOWANFWA</div>
+      <p>WHATS AFTER 7? ATE</p>
+    </div>
+    <div class="card">
+      <div class="photo">📷<br>MY GIRLFRIEND</div>
+      <p>FUCK ME😭</p>
     </div>
   </div>
-
-  <button class="primary" onclick="go(3)">next surprise →</button>
+  <button onclick="go(3)">there's more ♡</button>
 </section>
 
-<!-- 4: GIFTS -->
 <section class="stage" id="s3">
-  <div class="eyebrow">chapter three · pick a present</div>
-  <h2>three little surprises</h2>
-  <p class="subtitle">you have three presents to open. tap each one to reveal what's inside</p>
+  <div class="eyebrow">three little surprises</div>
+  <h2>pick your gifts ♡</h2>
+  <p>open all three to unlock the next part</p>
 
   <div class="gifts">
-    <button class="gift" id="gift0" onclick="openGift(0)">
+    <div class="gift" id="gift0" onclick="openGift(0)">
       <span class="emoji">🎁</span>
-      <strong>present one</strong>
-      <span>tap to open</span>
-    </button>
-
-    <button class="gift" id="gift1" onclick="openGift(1)">
+      <small>GIFT ONE</small>
+    </div>
+    <div class="gift" id="gift1" onclick="openGift(1)">
       <span class="emoji">🎀</span>
-      <strong>present two</strong>
-      <span>tap to open</span>
-    </button>
-
-    <button class="gift" id="gift2" onclick="openGift(2)">
-      <span class="emoji">💌</span>
-      <strong>present three</strong>
-      <span>tap to open</span>
-    </button>
+      <small>GIFT TWO</small>
+    </div>
+    <div class="gift" id="gift2" onclick="openGift(2)">
+      <span class="emoji">💝</span>
+      <small>GIFT THREE</small>
+    </div>
   </div>
 
-  <div id="giftMessage" class="gift-message"></div>
-  <div class="counter" id="giftCounter">0 / 3 presents opened</div>
-
-  <button class="primary" id="giftNext" disabled onclick="go(4)" style="opacity:.4">
-    continue when all are open
-  </button>
+  <div id="giftReveal"></div>
+  <p id="giftCount">0 / 3 gifts opened</p>
+  <button id="giftContinue" onclick="go(4)" disabled>continue ♡</button>
 </section>
 
-<!-- 5: CATS -->
 <section class="stage" id="s4">
-  <div class="eyebrow">chapter four · tiny companions</div>
-  <h2>meet the little visitors</h2>
-  <p class="subtitle">they've been waiting here for you. tap to give them a little attention</p>
-
-  <div class="cards">
-    <div class="cat-card">
-      <span class="cat" id="cat0">🐈</span>
-      <h3>Mochi</h3>
-      <p id="catText0">mochi is waiting...</p>
-      <button class="secondary" onclick="pet(0)">pet mochi</button>
-    </div>
-
-    <div class="cat-card">
-      <span class="cat" id="cat1">🐈‍⬛</span>
-      <h3>Midnight</h3>
-      <p id="catText1">midnight is being mysterious</p>
-      <button class="secondary" onclick="pet(1)">pet midnight</button>
-    </div>
-
-    <div class="cat-card">
-      <span class="cat" id="cat2">🐈🧡</span>
-      <h3>Peaches</h3>
-      <p id="catText2">peaches wants attention</p>
-      <button class="secondary" onclick="pet(2)">pet peaches</button>
-    </div>
+  <div class="eyebrow">meet the little residents</div>
+  <h2>cat corner 🐾</h2>
+  <p>tap the cats to give them a little attention</p>
+  <div class="catrow">
+    <div class="cat" onclick="pet(this)">🐈‍⬛<span>midnight</span></div>
+    <div class="cat" onclick="pet(this)">🐈🧡<span>peaches</span></div>
+    <div class="cat" onclick="pet(this)">🐈‍⬜<span>snowy</span></div>
   </div>
-
-  <button class="primary" onclick="go(5)">next →</button>
+  <p id="catMessage">they're waiting for you to say hello</p>
+  <button onclick="go(5)">next ♡</button>
 </section>
 
-<!-- 6: NEW PHOTOS -->
 <section class="stage" id="s5">
-  <div class="eyebrow">chapter five · something new</div>
-  <h2>more memories to come</h2>
-  <p class="subtitle">this space is waiting for the pictures you'll send later. we'll add them here when they're ready ♡</p>
-
-  <div class="cards">
-    <div class="card">
-      <div class="photo">NEW PHOTO 1<br>waiting to be added</div>
-      <h3>a new memory</h3>
-      <p>[CAPTION TO ADD LATER]</p>
-    </div>
-
-    <div class="card">
-      <div class="photo">NEW PHOTO 2<br>waiting to be added</div>
-      <h3>another little moment</h3>
-      <p>[CAPTION TO ADD LATER]</p>
-    </div>
-
-    <div class="card">
-      <div class="photo">NEW PHOTO 3<br>optional extra</div>
-      <h3>one more</h3>
-      <p>[CAPTION TO ADD LATER]</p>
-    </div>
+  <div class="eyebrow">more memories to come</div>
+  <h2>our next pictures ♡</h2>
+  <p>these spaces are waiting for the photos you send later</p>
+  <div class="newphotos">
+    <div class="card"><div class="photo">📷<br>NEW PHOTO 1</div><p>a new memory</p></div>
+    <div class="card"><div class="photo">📷<br>NEW PHOTO 2</div><p>another one ♡</p></div>
+    <div class="card"><div class="photo">📷<br>NEW PHOTO 3</div><p>one more</p></div>
   </div>
-
-  <button class="primary" onclick="go(6)">one last thing →</button>
+  <button onclick="go(6)">one last surprise ♡</button>
 </section>
 
-<!-- 7: FINAL PHOTO -->
 <section class="stage" id="s6">
-  <div class="eyebrow">the final reveal</div>
-  <h1>and finally...</h1>
-  <p class="subtitle">save this moment for last</p>
-
-  <div class="final-photo">
-    <div class="photo">YOUR FINAL PHOTO<br>will be revealed here</div>
-  </div>
-
-  <button class="primary" onclick="go(7)">reveal the last message</button>
+  <div class="eyebrow">the final surprise</div>
+  <h2>just for you ♡</h2>
+  <p>[A LITTLE MESSAGE BEFORE THE FINAL PHOTO]</p>
+  <div class="final-photo">📷<br>YOUR FINAL PHOTO GOES HERE</div>
+  <button onclick="go(7)">open your final message ♡</button>
 </section>
 
-<!-- 8: ENDING -->
 <section class="stage" id="s7">
-  <div class="eyebrow">the end · but a memory to keep</div>
+  <div class="eyebrow">that's everything</div>
   <h1>merry christmas ♡</h1>
-
-  <div class="note">
-    <h2 style="font-size:30px">for Kavisha</h2>
-    <p>[YOUR FINAL CHRISTMAS MESSAGE GOES HERE]</p>
-    <p>♡</p>
+  <div class="panel">
+    <p>[WRITE YOUR FINAL CHRISTMAS MESSAGE HERE]</p>
+    <p>hope you love it ♡</p>
   </div>
-
-  <p>that's the whole little surprise. hope you liked it</p>
-  <button class="secondary" onclick="restart()">experience it again ↻</button>
+  <p>made for Kavisha, with love</p>
+  <button onclick="restart()">start again ↺</button>
+  <footer>christmas 2026 ✦</footer>
 </section>
-
-<footer>made with care · christmas 2026 ♡</footer>
 </main>
 
 <script>
-let opened = new Set();
-let petCounts = [0,0,0];
-
-const total = 8;
+let current=0;
+const total=8;
+const opened=new Set();
 
 function go(n){
-  if(n < 0 || n >= total) return;
-
-  document.querySelectorAll('.stage').forEach(s => {
-    s.classList.remove('active');
-  });
-
+  if(n<0||n>=total)return;
+  document.querySelectorAll('.stage').forEach(s=>s.classList.remove('active'));
   document.getElementById('s'+n).classList.add('active');
-
-  document.getElementById('progressText').textContent =
-    `chapter ${n+1} / ${total}`;
-
-  document.getElementById('progressFill').style.width =
-    ((n+1)/total*100)+'%';
-
+  current=n;
+  document.getElementById('bar').style.width=((n+1)/total*100)+'%';
   window.scrollTo({top:0,behavior:'smooth'});
-
-  burstHearts();
 }
 
 function openPresent(){
-  const present = document.getElementById('openingPresent');
-  if(present.classList.contains('opening')) return;
-
-  present.classList.add('opening');
-
-  setTimeout(() => {
-    go(1);
-    present.classList.remove('opening');
-  },650);
+  const p=document.getElementById('present');
+  if(p.classList.contains('open'))return;
+  p.classList.add('open');
+  setTimeout(()=>go(1),650);
 }
 
-const giftMessages = [
-  "SURPRISE ONE ♡<br>[YOUR MESSAGE OR PHOTO GOES HERE]",
-  "SURPRISE TWO ♡<br>[YOUR MESSAGE OR PHOTO GOES HERE]",
-  "SURPRISE THREE ♡<br>[YOUR MESSAGE OR PHOTO GOES HERE]"
+const giftMessages=[
+  `<h3>gift one ♡</h3><p>[YOUR FIRST PERSONAL MESSAGE GOES HERE]</p>`,
+  `<h3>gift two ♡</h3>
+   <div class="gift-photo-placeholder">
+     <div class="camera">📷</div>
+     <strong>YOUR BACK MUSCLES PHOTO</strong>
+     <p>[ADD YOUR PHOTO HERE]</p>
+     <p>[OPTIONAL CAPTION]</p>
+   </div>`,
+  `<h3>gift three ♡</h3><p>[YOUR SECOND PERSONAL MESSAGE GOES HERE]</p>`
 ];
 
 function openGift(n){
-  if(opened.has(n)) return;
-
+  const reveal=document.getElementById('giftReveal');
+  if(opened.has(n)){
+    reveal.innerHTML=giftMessages[n];
+    reveal.classList.add('show');
+    return;
+  }
   opened.add(n);
-
-  const gift = document.getElementById('gift'+n);
-  gift.classList.add('opened');
-  gift.querySelector('.emoji').textContent = '💝';
-  gift.querySelector('span:last-child').textContent = 'opened!';
-
-  const message = document.getElementById('giftMessage');
-  message.innerHTML = giftMessages[n];
-  message.classList.remove('show');
-  void message.offsetWidth;
-  message.classList.add('show');
-
-  document.getElementById('giftCounter').textContent =
-    opened.size+' / 3 presents opened';
-
-  burstHearts();
-
-  if(opened.size === 3){
-    const next = document.getElementById('giftNext');
-    next.disabled = false;
-    next.style.opacity = '1';
-    next.textContent = 'all opened — continue →';
+  document.getElementById('gift'+n).classList.add('opened');
+  document.getElementById('gift'+n).querySelector('.emoji').textContent='✨';
+  reveal.innerHTML=giftMessages[n];
+  reveal.classList.remove('show');
+  void reveal.offsetWidth;
+  reveal.classList.add('show');
+  document.getElementById('giftCount').textContent=opened.size+' / 3 gifts opened';
+  if(opened.size===3){
+    document.getElementById('giftContinue').disabled=false;
+    document.getElementById('giftContinue').textContent='all opened — continue ♡';
   }
 }
 
-const catMessages = [
-  ['mochi says hello ♡','mochi is very happy','mochi wants another pet'],
-  ['midnight approves','midnight is purring','midnight says hi'],
-  ['peaches is excited','peaches loves attention','peaches says merry christmas']
-];
-
-function pet(n){
-  const count = petCounts[n]++;
-  document.getElementById('catText'+n).textContent =
-    catMessages[n][count%3];
-
-  const cat = document.getElementById('cat'+n);
-
-  cat.animate([
-    {transform:'translateY(0) scale(1)'},
-    {transform:'translateY(-18px) scale(1.2) rotate(-8deg)'},
-    {transform:'translateY(0) scale(1)'}
-  ],{
-    duration:500,
-    easing:'cubic-bezier(.2,.8,.2,1)'
-  });
-
-  burstHearts();
-}
-
-function burstHearts(){
-  const container = document.getElementById('particles');
-
-  for(let i=0;i<5;i++){
-    const heart = document.createElement('div');
-    heart.className = 'heart';
-    heart.textContent = ['♡','♥','✦'][Math.floor(Math.random()*3)];
-    heart.style.left = (35+Math.random()*30)+'%';
-    heart.style.fontSize = (12+Math.random()*17)+'px';
-    heart.style.color = ['#f8c8dc','#efa8cb','#fff0f5'][Math.floor(Math.random()*3)];
-    heart.style.animationDuration = (2+Math.random()*2)+'s';
-
-    container.appendChild(heart);
-    setTimeout(() => heart.remove(),4200);
-  }
+function pet(cat){
+  cat.classList.remove('petted');
+  void cat.offsetWidth;
+  cat.classList.add('petted');
+  const name=cat.querySelector('span').textContent;
+  document.getElementById('catMessage').textContent=name+' says thank you ♡';
 }
 
 function restart(){
   opened.clear();
-  petCounts = [0,0,0];
-
-  document.querySelectorAll('.gift').forEach((g,i) => {
+  document.querySelectorAll('.gift').forEach((g,i)=>{
     g.classList.remove('opened');
-    g.querySelector('.emoji').textContent = ['🎁','🎀','💌'][i];
-    g.querySelector('span:last-child').textContent = 'tap to open';
+    g.querySelector('.emoji').textContent=['🎁','🎀','💝'][i];
   });
-
-  document.getElementById('giftMessage').classList.remove('show');
-  document.getElementById('giftCounter').textContent = '0 / 3 presents opened';
-
-  const next = document.getElementById('giftNext');
-  next.disabled = true;
-  next.style.opacity = '.4';
-  next.textContent = 'continue when all are open';
-
-  catMessages.forEach((_,i) => {
-    document.getElementById('catText'+i).textContent =
-      ['mochi is waiting...','midnight is being mysterious','peaches wants attention'][i];
-  });
-
+  document.getElementById('giftReveal').classList.remove('show');
+  document.getElementById('giftCount').textContent='0 / 3 gifts opened';
+  document.getElementById('giftContinue').disabled=true;
+  document.getElementById('giftContinue').textContent='continue ♡';
+  document.getElementById('present').classList.remove('open');
   go(0);
 }
 
-// Snowfall
-for(let i=0;i<35;i++){
-  const flake = document.createElement('div');
-  flake.className = 'flake';
-  flake.textContent = '❄';
-  flake.style.left = Math.random()*100+'%';
-  flake.style.animationDuration = (7+Math.random()*10)+'s';
-  flake.style.animationDelay = (-Math.random()*15)+'s';
-  flake.style.fontSize = (8+Math.random()*12)+'px';
-
-  document.getElementById('snow').appendChild(flake);
+function makeSnow(){
+  const area=document.getElementById('snow');
+  for(let i=0;i<45;i++){
+    const f=document.createElement('span');
+    f.className='snowflake';
+    f.textContent='❄';
+    f.style.left=Math.random()*100+'%';
+    f.style.animationDuration=(6+Math.random()*9)+'s';
+    f.style.animationDelay=(-Math.random()*12)+'s';
+    f.style.fontSize=(8+Math.random()*12)+'px';
+    area.appendChild(f);
+  }
 }
+function makeHearts(){
+  const area=document.getElementById('hearts');
+  for(let i=0;i<12;i++){
+    const h=document.createElement('span');
+    h.className='heart';
+    h.textContent='♡';
+    h.style.left=Math.random()*100+'%';
+    h.style.animationDuration=(7+Math.random()*8)+'s';
+    h.style.animationDelay=(-Math.random()*12)+'s';
+    h.style.fontSize=(12+Math.random()*18)+'px';
+    area.appendChild(h);
+  }
+}
+makeSnow();
+makeHearts();
 </script>
 </body>
 </html>
