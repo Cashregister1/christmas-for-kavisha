@@ -1,297 +1,96 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Last Present</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Last Present — for Kavisha</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;overflow:hidden;background:#09060d;color:#fff;font-family:Arial,sans-serif}
-canvas{display:block}
-#screen{
- position:fixed;inset:0;z-index:5;display:flex;
- flex-direction:column;align-items:center;justify-content:center;
- text-align:center;padding:25px;background:#09060df2
-}
-h1{font-family:Georgia,serif;font-size:clamp(42px,8vw,76px);color:#f8c8dc;margin:10px}
-p{line-height:1.7;max-width:500px;color:#e8d9e8}
-button{
- border:0;border-radius:30px;padding:15px 30px;margin-top:20px;
- background:#f8c8dc;color:#301044;font-weight:bold;cursor:pointer
-}
-#hud{
- position:fixed;z-index:3;top:20px;left:0;right:0;
- text-align:center;pointer-events:none;text-shadow:0 2px 8px #000
-}
-#hint{
- position:fixed;z-index:3;bottom:35px;left:0;right:0;
- text-align:center;pointer-events:none;text-shadow:0 2px 8px #000
-}
-#fade{position:fixed;inset:0;background:#000;z-index:4;opacity:0;pointer-events:none}
-.hidden{display:none!important}
-</style>
-</head>
-<body>
-<div id="screen">
- <p>AN EXPERIENCE MADE FOR KAVISHA</p>
- <h1>THE LAST PRESENT</h1>
- <p>Somewhere inside this house, something is waiting for you.</p>
- <button id="start">ENTER THE HOUSE</button>
- <p>WASD to move · Trackpad to look · E to interact</p>
+:root{--pink:#f8c8dc;--rose:#efa8cb;--purple:#51205f;--deep:#190d24;--burg:#681e3b;--white:#fff0f5}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#100b18;color:var(--white);font-family:Georgia,serif}canvas{display:block}#ui{position:fixed;inset:0;pointer-events:none}.panel{background:linear-gradient(135deg,rgba(35,16,48,.92),rgba(85,27,65,.84));border:1px solid rgba(248,200,220,.35);box-shadow:0 8px 32px #0007;border-radius:14px;padding:13px 16px;backdrop-filter:blur(8px)}#mission{position:absolute;top:16px;left:16px;width:min(340px,calc(100vw - 32px))}#mission small{letter-spacing:2px;color:var(--pink);font:11px Arial,sans-serif}#mission h2{margin:6px 0 5px;font-size:21px;font-weight:normal}#objective{font:14px/1.45 Arial,sans-serif;color:#fff}#location{margin-top:8px;color:var(--pink);font:11px Arial,sans-serif;letter-spacing:1px}#progress{height:5px;background:#ffffff24;border-radius:9px;margin-top:10px;overflow:hidden}#bar{height:100%;width:0;background:var(--pink);transition:width .3s}#topright{position:absolute;right:16px;top:16px;text-align:right;font:12px Arial,sans-serif;color:#fff}#counter{font-size:13px;color:var(--pink);margin-bottom:8px}#hint{position:absolute;left:50%;bottom:82px;transform:translateX(-50%);max-width:min(560px,90vw);text-align:center;font:14px/1.4 Arial,sans-serif;opacity:0;transition:opacity .25s}#hint.show{opacity:1}#prompt{position:absolute;left:50%;bottom:25px;transform:translateX(-50%);font:14px Arial,sans-serif;background:#1b1028dd;border:1px solid #efa8cb88;border-radius:30px;padding:11px 18px;white-space:nowrap}#cross{position:absolute;left:50%;top:50%;width:5px;height:5px;border-radius:50%;background:#fff;box-shadow:0 0 8px #fff;transform:translate(-50%,-50%)}#arrow{position:absolute;right:24px;top:50%;transform:translateY(-50%);font:40px Arial,sans-serif;color:var(--pink);text-shadow:0 0 12px #ef8dbb,0 0 25px #a34b91;transition:transform .15s}#arrowlabel{position:absolute;right:12px;top:calc(50% + 35px);width:95px;text-align:center;font:10px Arial,sans-serif;letter-spacing:1px;color:var(--pink)}#help{position:absolute;left:16px;bottom:16px;font:11px Arial,sans-serif;color:#ffffffb8}#overlay{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse,#392044ee,#100b18f5);z-index:5;text-align:center;padding:24px}#card{max-width:560px}#card h1{font-size:clamp(34px,7vw,62px);font-weight:normal;color:var(--pink);margin:0 0 12px}#card p{font:15px/1.6 Arial,sans-serif;color:#fff;margin:8px auto 22px;max-width:470px}button{pointer-events:auto;border:0;border-radius:30px;background:var(--pink);color:#301044;padding:13px 25px;font:bold 14px Arial,sans-serif;cursor:pointer}#toast{position:absolute;top:22%;left:50%;transform:translateX(-50%);padding:12px 18px;border-radius:12px;background:#210f2beF;border:1px solid #efa8cb99;font:14px Arial,sans-serif;opacity:0;transition:opacity .3s;text-align:center;max-width:85vw}#toast.on{opacity:1}.hidden{display:none!important}
+</style></head><body>
+<div id="ui">
+ <div id="mission" class="panel"><small id="act">ACT 1 · THE MANSION</small><h2 id="title">Find a way inside</h2><div id="objective">Find the brass key near the entrance.</div><div id="location">LOCATION · ENTRANCE HALL</div><div id="progress"><div id="bar"></div></div></div>
+ <div id="topright"><div id="counter">MISSION 1 / 8</div><div>WASD move · mouse look</div><div>E interact · H hint · ESC release mouse</div></div>
+ <div id="arrow">➤</div><div id="arrowlabel">FOLLOW THE ARROW</div><div id="cross"></div><div id="hint" class="panel"></div><div id="prompt">Click START to begin</div><div id="help">A guided adventure · Optional cats to discover and pet</div><div id="toast"></div>
 </div>
-<div id="hud"></div>
-<div id="hint">Click the screen to capture your mouse</div>
-<div id="fade"></div>
-
+<div id="overlay"><div id="card"><h1>The Last Present</h1><p>A strange mansion, a trail of secrets, and something waiting beyond the portrait. Follow the glowing arrows and your mission notes. Take your time — the cats are friendly.</p><p><b>WASD</b> to move · <b>Mouse</b> to look · <b>E</b> to interact · <b>H</b> for a hint</p><button id="start">ENTER THE MANSION</button></div></div>
 <script type="module">
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
-
-const scene = new THREE.Scene();
-scene.background = new THREE.Color(0x09060d);
-scene.fog = new THREE.Fog(0x09060d, 5, 34);
-
-const camera = new THREE.PerspectiveCamera(75,innerWidth/innerHeight,.1,100);
-camera.position.set(0,1.7,5);
-
-const renderer = new THREE.WebGLRenderer({antialias:true});
-renderer.setSize(innerWidth,innerHeight);
-renderer.setPixelRatio(Math.min(devicePixelRatio,2));
-renderer.shadowMap.enabled=true;
-renderer.shadowMap.type=THREE.PCFSoftShadowMap;
-document.body.appendChild(renderer.domElement);
-
-const clock = new THREE.Clock();
-const keys={};
-let yaw=0,pitch=0,started=false,locked=false;
-let phase='mansion',collapsing=false,collapseTime=0;
-let painting,paintingFrame,roomMessage;
-const fade=document.getElementById('fade');
-const screen=document.getElementById('screen');
-const hud=document.getElementById('hud');
-const hint=document.getElementById('hint');
-
-const mat=(colour,roughness=0.9)=>new THREE.MeshStandardMaterial({color:colour,roughness});
-const dark=mat(0x211a25),wall=mat(0x332936),wood=mat(0x38232d);
-const gold=mat(0x9d7650),pink=mat(0xf8c8dc),purple=mat(0x301044);
-const burgundy=mat(0x681e3b);
-
-function box(x,y,z,w,h,d,material,shadows=true){
- const mesh=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material);
- mesh.position.set(x,y,z);
- mesh.castShadow=shadows;mesh.receiveShadow=true;
- scene.add(mesh);return mesh;
-}
-function light(x,y,z,intensity,colour,distance){
- const l=new THREE.PointLight(colour,intensity,distance);
- l.position.set(x,y,z);scene.add(l);return l;
-}
-function clearScene(){
- for(let i=scene.children.length-1;i>=0;i--){
-  const o=scene.children[i];
-  if(o!==camera)scene.remove(o);
- }
-}
-
-function makeMansion(){
- clearScene();
- scene.background=new THREE.Color(0x09060d);
- scene.fog=new THREE.Fog(0x09060d,5,34);
- camera.position.set(0,1.7,5);yaw=0;pitch=0;
-
- box(0,-.2,-12,9,.4,38,wood);
- box(0,4,-12,9,.4,38,dark);
- box(-4.5,2,-12,.4,4,38,wall);
- box(4.5,2,-12,.4,4,38,wall);
- box(0,2,-31,9,4,.4,wall);
- box(0,2,7,9,4,.4,dark);
-
- for(let z=3;z>-29;z-=5){
-  box(-3.5,3.7,z,.35,.5,.35,gold);
-  box(3.5,3.7,z,.35,.5,.35,gold);
-  light(-2.8,3.2,z,1.2,0x8e497d,8);
-  light(2.8,3.2,z,.8,0x7b536d,7);
- }
-
- // Portrait at the end of the corridor
- paintingFrame=new THREE.Group();
- paintingFrame.position.set(0,2,-29.7);
- scene.add(paintingFrame);
-
- const frame=new THREE.Mesh(new THREE.BoxGeometry(2.1,2.6,.2),gold);
- paintingFrame.add(frame);
- const canvas=document.createElement('canvas');
- canvas.width=512;canvas.height=640;
- const c=canvas.getContext('2d');
- c.fillStyle='#301044';c.fillRect(0,0,512,640);
- c.strokeStyle='#f8c8dc';c.lineWidth=12;c.strokeRect(25,25,462,590);
- c.fillStyle='#f8c8dc';c.textAlign='center';
- c.font='bold 42px Georgia';c.fillText('THE',256,100);
- c.fillText('PORTRAIT',256,150);
- c.font='150px Georgia';c.fillText('?',256,390);
- c.font='25px Arial';c.fillText('LOOK CLOSER',256,540);
- const texture=new THREE.CanvasTexture(canvas);
- painting=new THREE.Mesh(
-  new THREE.PlaneGeometry(1.8,2.3),
-  new THREE.MeshStandardMaterial({map:texture,emissive:0x16051c})
- );
- painting.position.z=.12;
- paintingFrame.add(painting);
-
- light(0,3,-26,2,0xa45b8d,12);
- hud.textContent='THE MANSION';
- hint.textContent='Find the portrait';
-}
-
-function makeWakeRoom(){
- clearScene();
- scene.background=new THREE.Color(0x281337);
- scene.fog=new THREE.Fog(0x281337,12,35);
- camera.position.set(0,1.7,5);yaw=0;pitch=0;
-
- const floor=mat(0x6a3765),ceiling=mat(0xead2e5),walls=mat(0x51205f);
- box(0,-.2,0,16,.4,18,floor);
- box(0,5,0,16,.4,18,ceiling);
- box(-8,2.4,0,.4,5,18,walls);
- box(8,2.4,0,.4,5,18,walls);
- box(0,2.4,-9,16,5,.4,walls);
- box(0,2.4,9,16,5,.4,walls);
-
- light(0,3,0,2.5,0xffb8e1,20);
- light(-5,2,-4,1.8,0xe8a5ff,12);
- light(5,2,3,1.5,0xff9ccf,12);
-
- // Decorative glowing wall panels
- for(let x of [-5,0,5]){
-  box(x,2.6,-8.7,2.1,2.8,.15,pink);
-  box(x,2.6,-8.58,1.8,2.5,.08,purple);
- }
- box(0,.25,-3,3,.5,2,pink);
-
- // Message board
- const board=document.createElement('canvas');
- board.width=900;board.height=650;
- const ctx=board.getContext('2d');
- ctx.fillStyle='#301044';ctx.fillRect(0,0,900,650);
- ctx.strokeStyle='#f8c8dc';ctx.lineWidth=12;ctx.strokeRect(20,20,860,610);
- ctx.textAlign='center';ctx.fillStyle='#f8c8dc';
- ctx.font='italic 55px Georgia';ctx.fillText('A little surprise',450,150);
- ctx.font='36px Georgia';ctx.fillText('You made it out...',450,260);
- ctx.fillText('and now the real gift begins',450,330);
- ctx.font='30px Arial';ctx.fillText('Merry Christmas, Kavisha ♡',450,490);
- const boardTexture=new THREE.CanvasTexture(board);
- const message=new THREE.Mesh(
-  new THREE.PlaneGeometry(5,3.6),
-  new THREE.MeshBasicMaterial({map:boardTexture})
- );
- message.position.set(0,2.7,-8.65);scene.add(message);
-
- hud.textContent='SOMEWHERE SAFE';
- hint.textContent='Explore your new room';
-}
-
-function beginCollapse(){
- if(collapsing)return;
- collapsing=true;collapseTime=0;
- hint.textContent='';
- hud.textContent='';
-}
-
-function finishCollapse(){
- phase='wake';
- makeWakeRoom();
- fade.style.opacity=0;
- collapsing=false;
-}
-
-document.getElementById('start').onclick=()=>{
- started=true;
- screen.classList.add('hidden');
- makeMansion();
- renderer.domElement.requestPointerLock?.();
-};
-
-document.addEventListener('pointerlockchange',()=>{
- locked=document.pointerLockElement===renderer.domElement;
- hint.textContent=locked?
-  (phase==='mansion'?'Explore the house · E to interact':'Explore the room'):
-  'Click the screen to look around';
-});
-
-document.addEventListener('mousemove',e=>{
- if(!locked||collapsing)return;
- yaw-=e.movementX*.002;
- pitch-=e.movementY*.002;
- pitch=Math.max(-1.35,Math.min(1.35,pitch));
-});
-
-document.addEventListener('keydown',e=>{
- keys[e.code]=true;
- if(e.code==='KeyE'&&phase==='mansion'&&!collapsing){
-  const distance=camera.position.distanceTo(new THREE.Vector3(0,2,-29.5));
-  if(distance<4){
-   paintingFrame.rotation.y=-.5;
-   beginCollapse();
-  }
- }
-});
-document.addEventListener('keyup',e=>keys[e.code]=false);
-
-renderer.domElement.addEventListener('click',()=>{
- if(started&&!locked&&!collapsing)renderer.domElement.requestPointerLock?.();
-});
-
-function movePlayer(dt){
- if(!locked||collapsing)return;
- const speed=keys.ShiftLeft?5.5:3.2;
- const forward=new THREE.Vector3(-Math.sin(yaw),0,-Math.cos(yaw));
- const right=new THREE.Vector3(Math.cos(yaw),0,-Math.sin(yaw));
- const movement=new THREE.Vector3();
- if(keys.KeyW)movement.add(forward);
- if(keys.KeyS)movement.sub(forward);
- if(keys.KeyD)movement.add(right);
- if(keys.KeyA)movement.sub(right);
- if(movement.lengthSq()>0)movement.normalize().multiplyScalar(speed*dt);
-
- const next=camera.position.clone().add(movement);
- if(phase==='mansion'){
-  next.x=THREE.MathUtils.clamp(next.x,-3.9,3.9);
-  next.z=THREE.MathUtils.clamp(next.z,-28,6.5);
-  // Keep the player inside the corridor
-  if(next.z < -28 && Math.abs(next.x)>1.3)next.z=camera.position.z;
- }else{
-  next.x=THREE.MathUtils.clamp(next.x,-7,7);
-  next.z=THREE.MathUtils.clamp(next.z,-8,8);
- }
- camera.position.copy(next);
-}
-
-function animate(){
- requestAnimationFrame(animate);
- const dt=Math.min(clock.getDelta(),.05);
-
- if(started){
-  if(!collapsing)movePlayer(dt);
-  camera.rotation.order='YXZ';
-  camera.rotation.y=yaw;
-  camera.rotation.x=pitch;
-
-  if(collapsing){
-   collapseTime+=dt;
-   camera.position.y=Math.max(-3,1.7-collapseTime*5);
-   fade.style.opacity=Math.min(1,collapseTime/1.5);
-   if(collapseTime>2.8)finishCollapse();
-  }
- }
- renderer.render(scene,camera);
-}
-animate();
-
-addEventListener('resize',()=>{
- camera.aspect=innerWidth/innerHeight;
- camera.updateProjectionMatrix();
- renderer.setSize(innerWidth,innerHeight);
-});
-</script>
-</body>
-</html>
+const $=id=>document.getElementById(id);const scene=new THREE.Scene();scene.background=new THREE.Color(0x17101f);scene.fog=new THREE.Fog(0x17101f,24,85);
+const camera=new THREE.PerspectiveCamera(72,innerWidth/innerHeight,.1,150);camera.position.set(0,1.65,7);
+const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.8));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;document.body.appendChild(renderer.domElement);
+scene.add(new THREE.HemisphereLight(0xffd9ed,0x24152d,1.25));const mainLight=new THREE.DirectionalLight(0xffd9ed,1.4);mainLight.position.set(-8,14,8);mainLight.castShadow=true;scene.add(mainLight);
+const player={x:0,z:7,yaw:0,pitch:0,velY:0,grounded:true};let locked=false,started=false,ended=false,activeTarget=null,toastTimer=0,walkTime=0;
+const mats={wall:new THREE.MeshStandardMaterial({color:0x49334d,roughness:.9}),floor:new THREE.MeshStandardMaterial({color:0x403047,roughness:.85}),wood:new THREE.MeshStandardMaterial({color:0x4b2936,roughness:.8}),gold:new THREE.MeshStandardMaterial({color:0xd8ad72,metalness:.5,roughness:.35}),pink:new THREE.MeshStandardMaterial({color:0xe9a5c7,emissive:0x70274f,emissiveIntensity:.55}),purple:new THREE.MeshStandardMaterial({color:0x603a75,emissive:0x28103e,emissiveIntensity:.4}),white:new THREE.MeshStandardMaterial({color:0xffeaf3,emissive:0x6b3856,emissiveIntensity:.25})};
+function box(x,y,z,w,h,d,mat,coll=true){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;scene.add(m);if(coll)solids.push({x,z,w,d,yTop:y+h/2});return m}const solids=[];
+function room(cx,cz,w,d,bright=false){box(cx,-.15,cz,w,.3,d,bright?new THREE.MeshStandardMaterial({color:0x76536f}):mats.floor,false);const wallMat=bright?new THREE.MeshStandardMaterial({color:0x6b416d}):mats.wall;box(cx,2.1,cz-d/2,w,4.2,.35,wallMat);box(cx-w/2,2.1,cz,.35,4.2,d,wallMat);box(cx+w/2,2.1,cz,.35,4.2,d,wallMat);if(bright) {const l=new THREE.PointLight(0xffb9df,3,24);l.position.set(cx,3,cz);scene.add(l)}else{const l=new THREE.PointLight(0xffc4df,1.5,20);l.position.set(cx,3,cz);scene.add(l)}}
+function corridor(z1,z2){box(0,-.15,(z1+z2)/2,5,.3,Math.abs(z2-z1),mats.floor,false);box(-2.5,2.1,(z1+z2)/2,.3,4,Math.abs(z2-z1),mats.wall);box(2.5,2.1,(z1+z2)/2,.3,4,Math.abs(z2-z1),mats.wall)}
+// mansion rooms arranged along the z axis, connected by short halls
+room(0,0,14,14);corridor(-7,-12);room(0,-20,14,14);corridor(-27,-32);room(0,-40,14,14);corridor(-47,-52);room(0,-60,14,14);corridor(-67,-72);room(0,-80,14,14);corridor(-87,-92);room(0,-100,14,14,true);
+// door frames and furnishings
+function furniture(x,z,w=2,h=1,d=1){box(x,h/2,z,w,h,d,mats.wood,false);box(x,h+.04,z,w+.08,.08,d+.08,mats.gold,false)}
+furniture(-3,2,2,.9,1);furniture(3,-18,3,1,1.2);furniture(-3,-38,2,1,1);furniture(3,-58,2,1,1);furniture(-3,-78,2,1,1);
+// decorative pillars and lamps
+for(const z of [0,-20,-40,-60,-80]){for(const x of [-5.8,5.8]){box(x,1.3,z, .35,2.6,.35,mats.wood,false);const l=new THREE.PointLight(0xffb5d6,.9,9);l.position.set(x,2.8,z);scene.add(l)}}
+// Pink world after portrait
+room(0,-120,16,16,true);room(0,-140,16,16,true);corridor(-128,-132);
+// room details in final area
+for(const z of [-120,-140]){for(let x of [-5,5]){box(x,1.5,z-2,1.3,2,.2,mats.pink,false);box(x,2.65,z-2,.7,.65,.08,mats.white,false)}}
+furniture(0,-137,3,1.1,1.3);
+// door blockers / barriers
+const barriers=[];function barrier(z){const m=box(0,1.5,z,4.8,3,.4,new THREE.MeshStandardMaterial({color:0x25162d,transparent:true,opacity:.82}),false);barriers.push({mesh:m,z,open:false})}[-11,-31,-51,-71,-91,-111,-131].forEach(barrier);
+function openBarrier(z){const b=barriers.find(v=>v.z===z);if(b){b.open=true;b.mesh.visible=false}}
+// interactables and objective targets
+const interactables=[];function item(name,x,z,color=0xf0a9cc,kind='item',hint=''){const g=new THREE.Group();g.position.set(x,.55,z);const orb=new THREE.Mesh(new THREE.IcosahedronGeometry(.34,1),new THREE.MeshStandardMaterial({color,emissive:color,emissiveIntensity:.8}));g.add(orb);const ring=new THREE.Mesh(new THREE.TorusGeometry(.52,.045,8,24),new THREE.MeshBasicMaterial({color:0xffc4e1}));ring.rotation.x=Math.PI/2;g.add(ring);scene.add(g);interactables.push({name,x,z,group:g,kind,hint,used:false});return g}
+// cats: simple cute stylised meshes, individually pettable
+const cats=[];function cat(x,z,name){const group=new THREE.Group();group.position.set(x,0,z);const fur=new THREE.MeshStandardMaterial({color:0x2b2033,roughness:.8}),cream=new THREE.MeshStandardMaterial({color:0xf3d7e4}),eye=new THREE.MeshStandardMaterial({color:0xffd46e,emissive:0x775522,emissiveIntensity:.5});const body=new THREE.Mesh(new THREE.SphereGeometry(.48,16,12),fur);body.scale.set(1,.65,.72);body.position.y=.48;group.add(body);const head=new THREE.Mesh(new THREE.SphereGeometry(.34,16,12),fur);head.position.set(0,.78,-.34);group.add(head);for(let s of [-1,1]){const ear=new THREE.Mesh(new THREE.ConeGeometry(.13,.28,4),fur);ear.position.set(s*.2,1.08,-.37);group.add(ear);const e=new THREE.Mesh(new THREE.SphereGeometry(.045,8,8),eye);e.position.set(s*.12,.82,-.63);group.add(e)}const tail=new THREE.Mesh(new THREE.CylinderGeometry(.055,.08,.65,8),fur);tail.position.set(.42,.65,.3);tail.rotation.z=-.8;group.add(tail);scene.add(group);cats.push({group,x,z,name,petted:false,baseY:0})}
+cat(-4,1,'Mochi');cat(4,-22,'Pepper');cat(-4,-42,'Button');cat(4,-62,'Luna');cat(-4,-82,'Miso');cat(4,-122,'Cloud');
+const targets={key:[-3,2],pages:[[3,-18],[-4,-21],[4,-24]],fuses:[[-3,-38],[3,-42]],study:[-3,-58],symbols:[[3,-78],[-3,-82],[0,-76]],portrait:[0,-88],memory:[[ -5,-120],[5,-120],[0,-140]],present:[0,-137]};
+item('Brass key',-3,2,0xffd27d,'key','The brass key is beside the entrance table.');
+item('Diary page 1',3,-18,0xe6c7a1,'page','Look on the library desk.');item('Diary page 2',-4,-21,0xe6c7a1,'page','Check beside the tall bookshelf.');item('Diary page 3',4,-24,0xe6c7a1,'page','The last page is near the open drawer.');
+item('Fuse 1',-3,-38,0xffd27d,'fuse','A fuse is on the workbench.');item('Fuse 2',3,-42,0xffd27d,'fuse','Look beside the cabinet.');
+item('Study key',-3,-58,0xffd27d,'studykey','The small key is on the study desk.');
+item('Moon symbol',3,-78,0xd9a8ed,'symbol','The moon symbol is near the bookcase.');item('Star symbol',-3,-82,0xd9a8ed,'symbol','The star symbol is beside the chair.');item('Heart symbol',0,-76,0xd9a8ed,'symbol','The heart symbol is near the centre rug.');
+item('Portrait mechanism',0,-88,0xffc0dd,'portrait','The portrait is at the far end of the gallery.');
+item('Memory 1',-5,-120,0xffc0dd,'memory','A memory is beside the left photo frame.');item('Memory 2',5,-120,0xffc0dd,'memory','A memory is beside the right photo frame.');item('Memory 3',0,-140,0xffc0dd,'memory','The final memory is beside the present.');item('Christmas present',0,-137,0xffd27d,'present','The present is on the table.');
+let mission=0;const collected={pages:0,fuses:0,symbols:0,memory:0};let flags={key:false,study:false,power:false,portrait:false,fall:false};
+const missions=[
+{act:'ACT 1 · THE MANSION',title:'Find a way inside',objective:'Walk to the entrance table and collect the brass key. The glowing arrow leads straight to it.',loc:'ENTRANCE HALL',target:[-3,2],hint:'Look beside the wooden table near the entrance.'},
+{act:'ACT 1 · THE MANSION',title:'The missing pages',objective:'Go through the north door into the library. Collect all 3 glowing diary pages.',loc:'LIBRARY',target:[3,-18],hint:'The pages are on the desk, beside the bookshelf and near the drawer.'},
+{act:'ACT 1 · THE MANSION',title:'Restore the electricity',objective:'Enter the workshop and collect both fuses. Then interact with the fuse box in the middle of the room.',loc:'WORKSHOP',target:[-3,-38],hint:'One fuse is on the workbench. The other is beside the cabinet.'},
+{act:'ACT 2 · THE SECRET',title:'Unlock the study',objective:'Find the small study key on the desk, then use it at the locked study door.',loc:'STUDY',target:[-3,-58],hint:'The study key is glowing on the desk in this room.'},
+{act:'ACT 2 · THE SECRET',title:'Three symbols',objective:'Find the moon, star and heart symbols in the gallery. Bring all three to the portrait.',loc:'PORTRAIT GALLERY',target:[3,-78],hint:'Look around the bookcase, chair and centre rug.'},
+{act:'ACT 2 · THE SECRET',title:'Open the portrait',objective:'Go to the portrait at the end of the gallery and activate its mechanism. You need all three symbols.',loc:'PORTRAIT GALLERY',target:[0,-88],hint:'The portrait is at the far end of the gallery. You have all the symbols — interact with it.'},
+{act:'ACT 3 · THE OTHER SIDE',title:'Find the memories',objective:'Explore the pink room and collect all 3 glowing memories. The arrows will guide you to each one.',loc:'THE PINK ROOM',target:[-5,-120],hint:'There is one memory by each photo frame and one by the present.'},
+{act:'ACT 3 · THE OTHER SIDE',title:'Your last present',objective:'Go to the table and open the present. You made it.',loc:'THE PINK ROOM',target:[0,-137],hint:'The present is on the table in the middle of the room.'}
+];
+function updateMission(){const m=missions[mission];$('act').textContent=m.act;$('title').textContent=m.title;$('objective').textContent=m.objective;$('location').textContent='LOCATION · '+m.loc;$('counter').textContent=`MISSION ${mission+1} / 8`;$('bar').style.width=(mission/8*100)+'%';}
+function showToast(t){$('toast').textContent=t;$('toast').classList.add('on');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('on'),2300)}
+function nextMission(msg){mission++;showToast(msg);if(mission<missions.length)updateMission();else finishGame()}
+function finishGame(){ended=true;$('overlay').classList.remove('hidden');$('card').innerHTML='<h1>Merry Christmas, Kavisha</h1><p>You made it through the mansion, found every memory and opened your final present.</p><p><b>YOU COMPLETED THE EXPERIENCE</b><br><br>There is one more thing waiting for you…<br><i>[Your final photo and personal message can be added here]</i></p><button onclick="location.reload()">PLAY AGAIN</button>';}
+function activeObjects(){return [...interactables.filter(o=>!o.used),...cats.filter(c=>!c.petted).map(c=>({name:c.name+' the cat',x:c.x,z:c.z,kind:'cat',cat:c}))]}
+function nearest(){let best=null,dist=2.15;for(const o of activeObjects()){const d=Math.hypot(player.x-o.x,player.z-o.z);if(d<dist){dist=d;best=o}}return best}
+function handle(o){if(!o)return;if(o.kind==='cat'){o.cat.petted=true;showToast(o.cat.name+' purrs happily ♡');$('prompt').textContent='♡ '+o.cat.name+' enjoyed that';return}
+if(o.kind==='key'&&mission===0){o.used=true;flags.key=true;openBarrier(-11);nextMission('Key collected — the library door is open');}
+else if(o.kind==='page'&&mission===1){o.used=true;collected.pages++;showToast(`Diary page found · ${collected.pages}/3`);if(collected.pages===3){openBarrier(-31);nextMission('All pages found — the workshop is open');}}
+else if(o.kind==='fuse'&&mission===2){o.used=true;collected.fuses++;showToast(`Fuse collected · ${collected.fuses}/2`);if(collected.fuses===2){const sw=item('Fuse box switch',0,-40,0xffd27d,'switch','The fuse box is on the back wall.');sw.position.set(0,.6,-40);missions[mission].target=[0,-40];$('objective').textContent='Both fuses collected! Follow the arrow to the fuse box switch and press E.';showToast('Both fuses found — follow the arrow to the fuse box');}}
+else if(o.kind==='switch'&&mission===2){o.used=true;flags.power=true;openBarrier(-51);nextMission('Power restored — the study is accessible');}
+else if(o.kind==='studykey'&&mission===3){o.used=true;flags.study=true;openBarrier(-71);nextMission('Study unlocked — search the gallery');}
+else if(o.kind==='symbol'&&mission===4){o.used=true;collected.symbols++;showToast(`Symbol found · ${collected.symbols}/3`);if(collected.symbols===3)nextMission('All symbols collected — return to the portrait');}
+else if(o.kind==='portrait'&&mission===5){o.used=true;flags.portrait=true;cinematicFall();}
+else if(o.kind==='memory'&&mission===6){o.used=true;collected.memory++;showToast(`Memory discovered · ${collected.memory}/3`);if(collected.memory===3)nextMission('All memories found — your present is waiting');}
+else if(o.kind==='present'&&mission===7){o.used=true;nextMission('The last present is open');}
+else showToast('Keep following your current mission');}
+function cinematicFall(){showToast('The portrait swings open…');$('prompt').textContent='';let t=0;const startZ=player.z;const startYaw=player.yaw;function anim(){t+=.016;player.pitch=Math.sin(t*5)*.16;player.yaw=startYaw+Math.sin(t*2.2)*.22;camera.position.y=Math.max(-1,1.65-t*.95);camera.position.z=startZ-t*1.4;camera.rotation.z=Math.sin(t*3)*.08;if(t<2.6)requestAnimationFrame(anim);else{$('overlay').classList.remove('hidden');$('card').innerHTML='<h1>…</h1><p>You slowly open your eyes. The mansion is gone.</p><button id="wake">WAKE UP</button>';$('wake').onclick=()=>{$('overlay').classList.add('hidden');player.x=0;player.z=-120;player.yaw=0;player.pitch=0;camera.position.set(0,1.65,-120);camera.rotation.set(0,0,0);scene.fog=new THREE.Fog(0x382443,25,90);openBarrier(-91);openBarrier(-111);nextMission('You wake somewhere beautiful… find the memories');};}}anim();}
+function move(dt){const speed=4.5*(keys.ShiftLeft||keys.ShiftRight?1.45:1);let forward=(keys.KeyW?1:0)-(keys.KeyS?1:0),side=(keys.KeyD?1:0)-(keys.KeyA?1:0);const len=Math.hypot(forward,side)||1;forward/=len;side/=len;const dx=(Math.sin(player.yaw)*forward+Math.cos(player.yaw)*side)*speed*dt;const dz=(-Math.cos(player.yaw)*forward+Math.sin(player.yaw)*side)*speed*dt;let nx=player.x+dx,nz=player.z+dz;const roomBounds=player.z>-108?7.0:8.0;nx=THREE.MathUtils.clamp(nx,-roomBounds,roomBounds); // corridor width checks
+for(const b of barriers){if(!b.open&&Math.abs(nz-b.z)<.8&&Math.abs(nx)<2.5){nz=player.z}}
+// stop at solid outer walls
+if(Math.abs(nx)<7.1||player.z<-110)player.x=nx;player.z=nz;
+walkTime+=dt*(Math.abs(forward)+Math.abs(side));camera.position.x=player.x;camera.position.z=player.z;camera.position.y=1.65+Math.sin(walkTime*9)*.025*(forward||side?1:0);camera.rotation.order='YXZ';camera.rotation.y=player.yaw;camera.rotation.x=player.pitch;}
+const keys={};addEventListener('keydown',e=>{keys[e.code]=true;if(e.code==='KeyE'&&started&&!ended)handle(nearest());if(e.code==='KeyH'&&started){$('hint').textContent='HINT · '+missions[mission].hint;$('hint').classList.add('show');setTimeout(()=>$('hint').classList.remove('show'),4200)}});addEventListener('keyup',e=>keys[e.code]=false);
+renderer.domElement.addEventListener('click',()=>{if(started&&!ended&&!locked)renderer.domElement.requestPointerLock()});document.addEventListener('pointerlockchange',()=>locked=document.pointerLockElement===renderer.domElement);document.addEventListener('mousemove',e=>{if(locked){player.yaw-=e.movementX*.0022;player.pitch=THREE.MathUtils.clamp(player.pitch-e.movementY*.0018,-1.15,1.15)}});
+$('start').onclick=()=>{$('overlay').classList.add('hidden');started=true;renderer.domElement.requestPointerLock();updateMission();showToast('Follow the glowing arrow to your first objective');};
+// Objective arrow always points at the active mission target; markers form a glowing breadcrumb trail.
+const arrowMat=new THREE.MeshBasicMaterial({color:0xffa9d0});const breadcrumbs=[];for(let i=0;i<7;i++){const m=new THREE.Mesh(new THREE.ConeGeometry(.16,.42,8),arrowMat);m.rotation.x=Math.PI/2;m.position.y=.18;scene.add(m);breadcrumbs.push(m)}
+function updateGuide(){if(mission>=missions.length)return;const [tx,tz]=missions[mission].target;const dx=tx-player.x,dz=tz-player.z;const angle=Math.atan2(dx,-dz);$('arrow').style.transform=`translateY(-50%) rotate(${angle-player.yaw}rad)`;const dist=Math.hypot(dx,dz);$('arrowlabel').textContent=dist<2.5?'INTERACT HERE':Math.round(dist)+'m · FOLLOW';for(let i=0;i<breadcrumbs.length;i++){const f=(i+1)/8;const bx=player.x+dx*f,bz=player.z+dz*f;breadcrumbs[i].position.set(bx,.12,bz);breadcrumbs[i].visible=dist>3&&Math.abs(bz-player.z)<35;}}
+function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.04);if(started&&!ended&&locked)move(dt);const o=nearest();if(started&&!ended&&locked){$('prompt').textContent=o?(o.kind==='cat'?'Press E to pet '+o.cat.name:'Press E to interact · '+o.name):'Follow the glowing arrow';}updateGuide();for(const c of cats){c.group.position.y=.025*Math.sin(performance.now()*.002+c.x);c.group.rotation.y=Math.sin(performance.now()*.0007+c.z)*.08}for(const o of interactables){if(!o.used){o.group.rotation.y+=dt*.65;o.group.position.y=.58+Math.sin(performance.now()*.002+o.x)*.07}}renderer.render(scene,camera)}const clock=new THREE.Clock();animate();addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
+</script></body></html>
