@@ -1,1 +1,598 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Kavisha ♡</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap');
+
+:root {
+  --pink: #F8C8DC;
+  --rose: #EFA8CB;
+  --purple: #301044;
+  --plum: #51205F;
+  --burgundy: #681E3B;
+  --white: #FFF0F5;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--purple);
+  color: var(--white);
+  overflow-x: hidden;
+}
+
+button { font: inherit; cursor: pointer; }
+
+section {
+  min-height: 100vh;
+  padding: 90px 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+h1, h2 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 500;
+}
+
+h2 {
+  font-size: clamp(2.3rem, 7vw, 4rem);
+  margin-bottom: 14px;
+}
+
+.subtitle {
+  opacity: .8;
+  max-width: 440px;
+  line-height: 1.7;
+  margin-bottom: 35px;
+}
+
+.eyebrow {
+  color: var(--rose);
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  font-size: .75rem;
+  margin-bottom: 16px;
+}
+
+.btn {
+  border: 0;
+  border-radius: 50px;
+  padding: 15px 32px;
+  background: var(--pink);
+  color: var(--purple);
+  font-weight: 700;
+  transition: .25s;
+  box-shadow: 0 8px 25px #17072155;
+}
+
+.btn:hover {
+  transform: translateY(-4px);
+  background: white;
+}
+
+.small-note {
+  font-size: .8rem;
+  opacity: .65;
+  margin-top: 20px;
+}
+
+/* INTRO */
+
+#home {
+  background:
+    radial-gradient(ellipse at 50% 20%, #77345f 0%, transparent 55%),
+    linear-gradient(145deg, #301044, #681E3B);
+}
+
+#home h1 {
+  font-size: clamp(3.2rem, 11vw, 6.5rem);
+  color: var(--pink);
+  line-height: 1.1;
+  margin-bottom: 20px;
+}
+
+.heart {
+  color: var(--rose);
+  font-size: 2rem;
+  margin-bottom: 22px;
+  animation: pulse 1.8s infinite;
+}
+
+@keyframes pulse {
+  50% { transform: scale(1.2); }
+}
+
+.snow {
+  position: absolute;
+  top: -15px;
+  color: white;
+  opacity: .7;
+  animation: fall linear infinite;
+  pointer-events: none;
+}
+
+@keyframes fall {
+  to { transform: translateY(110vh) rotate(360deg); }
+}
+
+/* PRESENT */
+
+#present {
+  background: linear-gradient(160deg, #F8C8DC, #EFA8CB);
+  color: var(--purple);
+}
+
+.gift {
+  font-size: 8rem;
+  margin: 25px 0;
+  cursor: pointer;
+  transition: .4s;
+  filter: drop-shadow(0 15px 12px #30104433);
+}
+
+.gift:hover { transform: scale(1.12) rotate(-5deg); }
+
+#giftMessage {
+  display: none;
+  margin-top: 25px;
+  font-family: 'Playfair Display', serif;
+  font-size: 1.6rem;
+}
+
+/* GALLERY */
+
+#gallery {
+  background: linear-gradient(160deg, #301044, #51205F);
+}
+
+.gallery {
+  width: min(900px, 100%);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.photo-card {
+  background: var(--white);
+  color: var(--purple);
+  padding: 10px 10px 18px;
+  border-radius: 5px;
+  transform: rotate(var(--tilt));
+  transition: .3s;
+  box-shadow: 0 12px 30px #17072155;
+}
+
+.photo-card:hover {
+  transform: translateY(-8px) rotate(0deg);
+}
+
+.photo-placeholder {
+  aspect-ratio: 4 / 5;
+  background: linear-gradient(145deg, #F8C8DC, #681E3B);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.5rem;
+  color: white;
+  border-radius: 3px;
+  margin-bottom: 12px;
+}
+
+.photo-card p {
+  font-family: 'Playfair Display', serif;
+  font-size: 1rem;
+}
+
+.photo-card span {
+  font-size: .7rem;
+  opacity: .65;
+}
+
+@media (max-width: 600px) {
+  .gallery { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+}
+
+/* MYSTERY GIFTS */
+
+#mystery {
+  background: linear-gradient(145deg, #681E3B, #301044);
+}
+
+.gift-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  width: min(750px, 100%);
+}
+
+.mystery-gift {
+  background: #ffffff12;
+  border: 1px solid #ffffff30;
+  border-radius: 20px;
+  padding: 25px 12px;
+  color: white;
+  transition: .3s;
+}
+
+.mystery-gift:hover {
+  transform: translateY(-8px);
+  background: #ffffff22;
+}
+
+.mystery-gift .emoji {
+  font-size: 3.5rem;
+  display: block;
+  margin-bottom: 12px;
+}
+
+.mystery-gift p { font-size: .85rem; }
+
+.surprise {
+  display: none;
+  margin: 25px auto 0;
+  max-width: 440px;
+  padding: 22px;
+  background: #ffffff15;
+  border-radius: 18px;
+  line-height: 1.7;
+  border: 1px solid #ffffff30;
+}
+
+/* LUCKY DIP */
+
+#lucky {
+  background: linear-gradient(145deg, #F8C8DC, #EFA8CB);
+  color: var(--purple);
+}
+
+.scratch-area {
+  width: min(340px, 90vw);
+  height: 160px;
+  border-radius: 18px;
+  position: relative;
+  overflow: hidden;
+  background: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  box-shadow: 0 12px 30px #30104433;
+}
+
+#secretMessage {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.4rem;
+  line-height: 1.5;
+}
+
+#scratchCover {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: crosshair;
+}
+
+/* COUNTDOWN */
+
+#countdown {
+  background: radial-gradient(circle, #51205F, #160820);
+}
+
+.count-number {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(6rem, 25vw, 12rem);
+  color: var(--pink);
+  margin: 20px 0;
+  text-shadow: 0 0 40px #F8C8DC66;
+}
+
+#countText {
+  min-height: 30px;
+  opacity: .8;
+}
+
+/* FINAL REVEAL */
+
+#final {
+  background: linear-gradient(145deg, #160820, #681E3B);
+}
+
+.final-frame {
+  width: min(390px, 90%);
+  min-height: 420px;
+  border: 1px solid #F8C8DC66;
+  border-radius: 24px;
+  background: linear-gradient(145deg, #51205F, #301044);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 25px;
+  box-shadow: 0 20px 70px #0006;
+  margin: 20px 0;
+}
+
+.final-placeholder {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  border-radius: 15px;
+  background: linear-gradient(145deg, #F8C8DC, #681E3B);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3rem;
+  margin-bottom: 20px;
+}
+
+.final-frame h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.8rem;
+  color: var(--pink);
+}
+
+footer {
+  padding: 30px;
+  text-align: center;
+  background: #160820;
+  color: var(--pink);
+  font-size: .8rem;
+}
+</style>
+</head>
+
+<body>
+
+<!-- 1. CHRISTMAS ENTRANCE -->
+<section id="home">
+  <div class="heart">♡</div>
+  <p class="eyebrow">a little something for you</p>
+  <h1>Merry Christmas,<br>Kavisha</h1>
+  <p class="subtitle">i made something special for you</p>
+  <button class="btn" onclick="goTo('present')">UNWRAP YOUR GIFT →</button>
+  <p class="small-note">made with love ♡</p>
+</section>
+
+<!-- 2. OPEN THE PRESENT -->
+<section id="present">
+  <p class="eyebrow">your first surprise</p>
+  <h2>one little present...</h2>
+  <p class="subtitle">go on, open it</p>
+  <div class="gift" onclick="openPresent()">🎁</div>
+  <p id="giftMessage">and this is only the beginning ♡</p>
+  <button class="btn" onclick="goTo('gallery')">NEXT SURPRISE →</button>
+</section>
+
+<!-- 3. PHOTO GALLERY -->
+<section id="gallery">
+  <p class="eyebrow">little moments</p>
+  <h2>our memories ♡</h2>
+  <p class="subtitle">a few moments worth keeping</p>
+
+  <div class="gallery">
+    <div class="photo-card" style="--tilt:-3deg">
+      <div class="photo-placeholder">♡</div>
+      <p>memory one</p>
+      <span>your caption here</span>
+    </div>
+    <div class="photo-card" style="--tilt:2deg">
+      <div class="photo-placeholder">♡</div>
+      <p>memory two</p>
+      <span>your caption here</span>
+    </div>
+    <div class="photo-card" style="--tilt:-2deg">
+      <div class="photo-placeholder">♡</div>
+      <p>memory three</p>
+      <span>your caption here</span>
+    </div>
+    <div class="photo-card" style="--tilt:2deg">
+      <div class="photo-placeholder">♡</div>
+      <p>memory four</p>
+      <span>your caption here</span>
+    </div>
+    <div class="photo-card" style="--tilt:-2deg">
+      <div class="photo-placeholder">♡</div>
+      <p>memory five</p>
+      <span>your caption here</span>
+    </div>
+    <div class="photo-card" style="--tilt:3deg">
+      <div class="photo-placeholder">♡</div>
+      <p>memory six</p>
+      <span>your caption here</span>
+    </div>
+  </div>
+
+  <button class="btn" style="margin-top:35px" onclick="goTo('mystery')">FIND MORE GIFTS →</button>
+</section>
+
+<!-- 4. MYSTERY GIFTS -->
+<section id="mystery">
+  <p class="eyebrow">choose carefully...</p>
+  <h2>three little surprises</h2>
+  <p class="subtitle">which one are you opening first?</p>
+
+  <div class="gift-grid">
+    <button class="mystery-gift" onclick="revealGift(0)">
+      <span class="emoji">🎀</span>
+      <p>gift one</p>
+    </button>
+    <button class="mystery-gift" onclick="revealGift(1)">
+      <span class="emoji">💌</span>
+      <p>gift two</p>
+    </button>
+    <button class="mystery-gift" onclick="revealGift(2)">
+      <span class="emoji">💝</span>
+      <p>gift three</p>
+    </button>
+  </div>
+
+  <div class="surprise" id="surprise"></div>
+  <button class="btn" style="margin-top:30px" onclick="goTo('lucky')">NEXT →</button>
+</section>
+
+<!-- 5. LUCKY DIP -->
+<section id="lucky">
+  <p class="eyebrow">one last little game</p>
+  <h2>a hidden message</h2>
+  <p class="subtitle">scratch the card to reveal what's underneath</p>
+
+  <div class="scratch-area">
+    <div id="secretMessage">you make ordinary days special ♡</div>
+    <canvas id="scratchCover"></canvas>
+  </div>
+  <p class="small-note">use your finger or mouse to scratch</p>
+  <button class="btn" style="margin-top:30px" onclick="goTo('countdown')">CONTINUE →</button>
+</section>
+
+<!-- 6. FINAL COUNTDOWN -->
+<section id="countdown">
+  <p class="eyebrow">the final present</p>
+  <h2>ready?</h2>
+  <p class="subtitle">there's one more thing...</p>
+  <div class="count-number" id="countNumber">♡</div>
+  <p id="countText">press the button when you're ready</p>
+  <button class="btn" id="countButton" onclick="startCountdown()">OPEN THE FINAL GIFT</button>
+</section>
+
+<!-- 7. FINAL REVEAL -->
+<section id="final">
+  <p class="eyebrow">just for you</p>
+  <h2>saved the best for last ♡</h2>
+
+  <div class="final-frame">
+    <div class="final-placeholder">📸</div>
+    <h3>your final present</h3>
+    <p class="small-note">your photo will go here</p>
+  </div>
+
+  <p class="subtitle">Merry Christmas, Kavisha ♡</p>
+</section>
+
+<footer>made especially for Kavisha ♡</footer>
+
+<script>
+function goTo(id) {
+  document.getElementById(id).scrollIntoView({behavior:'smooth'});
+}
+
+function openPresent() {
+  const gift = document.querySelector('.gift');
+  gift.textContent = '🎉';
+  gift.style.transform = 'scale(1.2) rotate(10deg)';
+  document.getElementById('giftMessage').style.display = 'block';
+}
+
+const giftMessages = [
+  'you deserve all the little things that make you happy ♡',
+  'officially the person who has to put up with me 😭',
+  'a little promise to make more memories together in 2027 ♡'
+];
+
+function revealGift(index) {
+  const box = document.getElementById('surprise');
+  box.textContent = giftMessages[index];
+  box.style.display = 'block';
+}
+
+// Snowfall
+for (let i = 0; i < 35; i++) {
+  const snow = document.createElement('div');
+  snow.className = 'snow';
+  snow.textContent = '❄';
+  snow.style.left = Math.random() * 100 + 'vw';
+  snow.style.fontSize = (8 + Math.random() * 13) + 'px';
+  snow.style.animationDuration = (6 + Math.random() * 9) + 's';
+  snow.style.animationDelay = (-Math.random() * 12) + 's';
+  document.getElementById('home').appendChild(snow);
+}
+
+// Scratch card
+const canvas = document.getElementById('scratchCover');
+const ctx = canvas.getContext('2d');
+let scratching = false;
+
+function setupScratch() {
+  const area = canvas.getBoundingClientRect();
+  const dpr = window.devicePixelRatio || 1;
+  canvas.width = area.width * dpr;
+  canvas.height = area.height * dpr;
+  ctx.scale(dpr, dpr);
+
+  const gradient = ctx.createLinearGradient(0, 0, area.width, area.height);
+  gradient.addColorStop(0, '#51205F');
+  gradient.addColorStop(1, '#681E3B');
+  ctx.fillStyle = gradient;
+  ctx.fillRect(0, 0, area.width, area.height);
+
+  ctx.fillStyle = '#F8C8DC';
+  ctx.font = 'bold 18px DM Sans';
+  ctx.textAlign = 'center';
+  ctx.fillText('SCRATCH HERE ♡', area.width / 2, area.height / 2);
+}
+
+function scratch(e) {
+  if (!scratching) return;
+  const rect = canvas.getBoundingClientRect();
+  const x = e.clientX - rect.left;
+  const y = e.clientY - rect.top;
+  ctx.globalCompositeOperation = 'destination-out';
+  ctx.beginPath();
+  ctx.arc(x, y, 23, 0, Math.PI * 2);
+  ctx.fill();
+}
+
+canvas.addEventListener('pointerdown', e => {
+  scratching = true;
+  canvas.setPointerCapture(e.pointerId);
+  scratch(e);
+});
+canvas.addEventListener('pointermove', scratch);
+canvas.addEventListener('pointerup', () => scratching = false);
+canvas.addEventListener('pointercancel', () => scratching = false);
+
+setupScratch();
+
+// Countdown
+function startCountdown() {
+  const button = document.getElementById('countButton');
+  const number = document.getElementById('countNumber');
+  const message = document.getElementById('countText');
+  let count = 5;
+
+  button.disabled = true;
+  button.style.opacity = '.5';
+  number.textContent = count;
+  message.textContent = 'here we go...';
+
+  const timer = setInterval(() => {
+    count--;
+    if (count > 0) {
+      number.textContent = count;
+    } else {
+      clearInterval(timer);
+      number.textContent = '♡';
+      message.textContent = 'your final surprise is waiting';
+      goTo('final');
+    }
+  }, 1000);
+}
+</script>
+
+</body>
+</html>
+
